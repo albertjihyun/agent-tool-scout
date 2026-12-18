@@ -1,0 +1,7 @@
+_data/
+out/
+reports/draft.md
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.venv/
