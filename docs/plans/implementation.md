@@ -142,18 +142,19 @@ inflation:
   - `.star_history(full_name: str) -> list[dict] | None` (주 단위 배열, 404면 None)
   - `.repo(full_name) -> dict | None`, `.tree_paths(full_name, ref) -> list[str] | None`, `.releases(full_name, per_page=30) -> list[dict]`, `.create_issue(repo, title, body, labels) -> dict`, `.ensure_label(repo, name) -> None`
   - `.calls: Counter[str]` (`search`, `core` 별 호출 수)
+  - `.incomplete_searches: int` (GitHub이 시간 초과로 일부만 돌려준 검색 수. Task 7이 `meta`에 기록)
   - `class RateLimitExhausted(Exception)`
 
-- [ ] **Step 1: 실패하는 테스트 작성** (`responses` 사용, `sleep`은 기록만 하는 가짜)
+- [x] **Step 1: 실패하는 테스트 작성** (`responses` 사용, `sleep`은 기록만 하는 가짜)
   - `test_search_paginates_until_items_exhausted`: 1페이지 100개, 2페이지 40개 → items 140개, total_count 140, `calls["search"] == 2`.
   - `test_waits_on_secondary_rate_limit_then_succeeds`: 첫 응답 403 + `retry-after: 30`, 두 번째 200 → 성공, sleep 기록 `[30]`.
   - `test_waits_until_reset_when_remaining_zero`: 403 + `x-ratelimit-remaining: 0`, `x-ratelimit-reset`=현재+10초 → sleep 약 10초 후 재시도.
   - `test_raises_after_max_retries`: 403 6회 → `RateLimitExhausted`.
   - `test_star_history_sends_version_header_and_returns_none_on_404`: 요청 헤더에 `X-GitHub-Api-Version: 2026-03-10`, 404면 None.
-- [ ] **Step 2: 실패 확인** — Run: `pytest tests/test_github.py -v` / Expected: FAIL
-- [ ] **Step 3: `scout/github.py` 구현** — 재시도 대기 시간은 `retry-after` 우선, 없으면 `x-ratelimit-reset - now`, 둘 다 없으면 2^n초. 검색은 `per_page=100`.
-- [ ] **Step 4: 통과 확인** — Run: `pytest tests/test_github.py -v` / Expected: 5 passed
-- [ ] **Step 5: 커밋** — `git commit -m "feat(collect): 레이트 리밋 재시도를 갖춘 GitHub 클라이언트 추가"`
+- [x] **Step 2: 실패 확인** — Run: `pytest tests/test_github.py -v` / Expected: FAIL
+- [x] **Step 3: `scout/github.py` 구현** — 재시도 대기 시간은 `retry-after` 우선, 없으면 `x-ratelimit-reset - now`, 둘 다 없으면 2^n초. 검색은 `per_page=100`.
+- [x] **Step 4: 통과 확인** — Run: `pytest tests/test_github.py -v` / Expected: 16 passed
+- [x] **Step 5: 커밋** — `git commit -m "feat(collect): 레이트 리밋 재시도를 갖춘 GitHub 클라이언트 추가"`
 
 ### Task 4: 기간과 스타 증가량 계산
 
@@ -262,7 +263,7 @@ inflation:
 - [ ] **Step 3: 실패 확인** — Run: `pytest tests/test_candidates.py tests/test_collect.py -v` / Expected: FAIL
 - [ ] **Step 4: 구현** — 보강은 검색 item 필드를 쓰고, Trendshift에서만 온 레포는 `client.repo()`로 채운다. 분류 힌트는 최종 후보에 대해서만 `tree_paths`를 호출한다.
 - [ ] **Step 5: 통과 확인** — Run: `pytest -v` / Expected: 전체 통과
-- [ ] **Step 6: 로컬 실측** — Run: `GITHUB_TOKEN=... python -m scout.collect --config config.yml --data-dir /tmp/scout-data --run-date 2026-11-09 --mode dry-run` / Expected: 후보 50개 이하, `meta`에 호출 수 기록, core 호출 1,000회 미만. 풀 크기와 호출 수를 PR 본문에 적는다.
+- [ ] **Step 6: 로컬 실측** — Run: `GITHUB_TOKEN=... python -m scout.collect --config config.yml --data-dir /tmp/scout-data --run-date 2026-11-09 --mode dry-run` / Expected: 후보 50개 이하, `meta`에 호출 수와 `incomplete_searches` 기록, core 호출 1,000회 미만. 풀 크기와 호출 수를 PR 본문에 적는다.
 - [ ] **Step 7: 커밋** — `git commit -m "feat(collect): 후보 조립과 수집 CLI 추가"`
 
 ### Task 8: data 브랜치와 수집 워크플로우 (부트스트랩 시작)
