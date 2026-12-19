@@ -12,12 +12,11 @@ search:
     - "agent OR agents OR cursor OR copilot OR opencode OR harness in:name,description"
   topics: [claude-code, agent-skills, mcp, mcp-server, ai-agents, codex, claude-skills]
   star_floor: 200
-  created_within_days: 365
   pushed_within_days: 7
   relevance_pattern: "claude|anthropic|\\bmcp\\b|skill|agent|codex|cursor|copilot|llm|opencode"
 limits:
   star_history_cap: 600
-  candidates_for_agent: 30
+  candidates_for_agent: 50
   trendshift_min_entries: 15
   baseline_skew_days: 3
   max_tools: 5

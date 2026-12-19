@@ -19,7 +19,7 @@
 - 개인 값(키워드, 기준값, 리포트 언어, 이슈 제목 형식, 멘션 대상)은 `config.yml`에만 둔다. cron 시각만 워크플로우 파일에 둔다.
 - 7일 기간 = 실행일 00:00 UTC 직전까지의 완료된 7일 `[run_date - 7일, run_date)`.
 - 스타 히스토리 API 헤더: `X-GitHub-Api-Version: 2026-03-10`.
-- 신규 후보 스타 히스토리 조회 상한 600회, 에이전트 전달 후보 30개, Trendshift 최소 파싱 개수 15개.
+- 신규 후보 스타 히스토리 조회 상한 600회, 에이전트 전달 후보 50개, Trendshift 최소 파싱 개수 15개.
 - 섹션 1 최대 5개, 별첨 최대 3개.
 - `pull_request_target`을 쓰지 않는다.
 - 이 레포의 커밋·PR 규칙은 로컬 `CLAUDE.md`를 따른다(Conventional Commits, 작업마다 브랜치와 PR).
@@ -89,12 +89,11 @@ search:
     - "agent OR agents OR cursor OR copilot OR opencode OR harness in:name,description"
   topics: [claude-code, agent-skills, mcp, mcp-server, ai-agents, codex, claude-skills]
   star_floor: 200
-  created_within_days: 365
   pushed_within_days: 7
   relevance_pattern: "claude|anthropic|\\bmcp\\b|skill|agent|codex|cursor|copilot|llm|opencode"
 limits:
   star_history_cap: 600
-  candidates_for_agent: 30
+  candidates_for_agent: 50
   trendshift_min_entries: 15
   baseline_skew_days: 3
   max_tools: 5
@@ -194,11 +193,11 @@ inflation:
 - Consumes: `GitHubClient.search_repos` (Task 3), `Config.search` (Task 1)
 - Produces:
   - `enumerate_query(client: GitHubClient, base: str, star_floor: int) -> list[dict]` — `total_count > 1000`이면 스타 구간을 반으로 나눠 재귀 열거, 결과는 `full_name` 기준 중복 제거.
-  - `build_queries(cfg: SearchConfig, run_date: date) -> list[str]` — 키워드 쿼리 각각과 `topic:<t>`에 `created:>=…`, `pushed:>=…` 조건을 붙인다.
+  - `build_queries(cfg: SearchConfig, run_date: date) -> list[str]` — 키워드 쿼리 각각과 `topic:<t>`에 `pushed:>=…` 조건을 붙인다. 생성일 조건은 두지 않는다(설계 6.2).
   - `collect_search_pool(client, cfg, run_date) -> dict[str, dict]` (`full_name` → 검색 item)
 
 - [ ] **Step 1: 실패하는 테스트 작성** (가짜 클라이언트로 `total_count` 제어)
-  - `test_build_queries_adds_date_filters`: run 2026-11-09 → 첫 쿼리가 `created:>=2025-11-09 pushed:>=2026-11-02 stars:>=200`을 포함, 토픽 7개 쿼리 포함, 총 9개.
+  - `test_build_queries_adds_date_filters`: run 2026-11-09 → 첫 쿼리가 `pushed:>=2026-11-02 stars:>=200`을 포함하고 `created:`는 없음, 토픽 7개 쿼리 포함, 총 9개.
   - `test_enumerate_splits_when_over_1000`: `stars:>=200` 전체 1,500 → `stars:200..X`와 `stars:>X` 두 구간으로 나뉘어 호출되고 결과 합집합 반환.
   - `test_enumerate_dedupes_across_ranges`: 경계에 걸린 레포가 한 번만 나온다.
 - [ ] **Step 2: 실패 확인** — Run: `pytest tests/test_search.py -v` / Expected: FAIL
@@ -251,7 +250,7 @@ inflation:
   - `test_resolve_new_repo_created_in_window_uses_total_stars`
   - `test_resolve_caps_history_lookups_and_falls_back_to_trendshift`: cap=1, 기준 없는 레포 3개 → 스타 많은 1개만 조회, 1개는 trend 값, 1개 제외, `meta["cap_hit"] is True`.
   - `test_resolve_skips_404_repo`: 스타 히스토리 404 → 결과에 없음, `meta["skipped_404"] == ["gone/repo"]`. (Review Focus 1)
-  - `test_build_excludes_reported_and_ranks_by_gain`: `reported`에 있는 레포 제외, 증가량 내림차순, 최대 30개.
+  - `test_build_excludes_reported_and_ranks_by_gain`: `reported`에 있는 레포 제외, 증가량 내림차순, 최대 50개.
   - `test_classify_hint`: `["skills/x/SKILL.md"]` → `"skill"`, `[".claude-plugin/plugin.json"]` → `"plugin"`, 토픽 `mcp-server` → `"mcp-server"`, 그 외 None.
   - `test_inflation_suspect`: `(5000, 10, 0)` → True, `(5000, 400, 30)` → False, `(500, 0, 0)` → False.
   - `test_trendshift_entries_filtered_by_relevance_pattern`: 설명에 키워드 없는 Trendshift 항목은 풀에 들어오지 않는다.
@@ -263,7 +262,7 @@ inflation:
 - [ ] **Step 3: 실패 확인** — Run: `pytest tests/test_candidates.py tests/test_collect.py -v` / Expected: FAIL
 - [ ] **Step 4: 구현** — 보강은 검색 item 필드를 쓰고, Trendshift에서만 온 레포는 `client.repo()`로 채운다. 분류 힌트는 최종 후보에 대해서만 `tree_paths`를 호출한다.
 - [ ] **Step 5: 통과 확인** — Run: `pytest -v` / Expected: 전체 통과
-- [ ] **Step 6: 로컬 실측** — Run: `GITHUB_TOKEN=... python -m scout.collect --config config.yml --data-dir /tmp/scout-data --run-date 2026-11-09 --mode dry-run` / Expected: 후보 30개 이하, `meta`에 호출 수 기록, core 호출 1,000회 미만. 풀 크기와 호출 수를 PR 본문에 적는다.
+- [ ] **Step 6: 로컬 실측** — Run: `GITHUB_TOKEN=... python -m scout.collect --config config.yml --data-dir /tmp/scout-data --run-date 2026-11-09 --mode dry-run` / Expected: 후보 50개 이하, `meta`에 호출 수 기록, core 호출 1,000회 미만. 풀 크기와 호출 수를 PR 본문에 적는다.
 - [ ] **Step 7: 커밋** — `git commit -m "feat(collect): 후보 조립과 수집 CLI 추가"`
 
 ### Task 8: data 브랜치와 수집 워크플로우 (부트스트랩 시작)
