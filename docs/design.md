@@ -127,7 +127,7 @@ GitHub Actions (매주 cron + 수동 실행)
   - `agent OR agents OR cursor OR copilot OR opencode OR harness in:name,description`
 - 보조: 토픽 검색(`claude-code`, `agent-skills`, `mcp`, `mcp-server`, `ai-agents`, `codex`, `claude-skills`), README 키워드 검색.
 - 검색 결과가 1,000개 제한에 걸리면 스타 구간을 나눠 전부 열거한다.
-- 검색으로 못 잡는 레포 보완: Trendshift 주간·일간 목록(`https://trendshift.io/weekly`, `https://trendshift.io/`)을 키워드로 걸러 합친다. Trendshift는 7일 증가량(`repository_stars_gained`)을 함께 주므로 스타 히스토리 조회 없이 참고값으로 쓸 수 있다. 파싱 방법은 `docs/research/global-top-sources.md` 참고. Trendshift가 실패하거나 파싱 결과가 15개 미만이면 기록만 남기고 검색만으로 계속한다.
+- 검색으로 못 잡는 레포 보완: Trendshift의 완료된 주 목록(`https://trendshift.io/weekly/{연도}/{ISO 주}`)을 키워드로 걸러 합친다. `/weekly`와 일간 목록은 진행 중인 기간이라 월요일 아침에는 거의 비어 있을 수 있어 쓰지 않는다. 완료된 주의 증가량(`repository_stars_gained`)은 월~일 기준이라 리포트 기간과 같고, 스타 히스토리 조회 없이 참고값으로 쓸 수 있다. 파싱 방법은 `docs/research/global-top-sources.md` 참고. Trendshift가 실패하거나 파싱 결과가 15개 미만이면 기록만 남기고 검색만으로 계속한다.
 - 쓰지 않는 출처: GitHub Trending의 `?since=weekly`(robots.txt 금지), OSS Insight와 GH Archive(2026-03 이후 데이터 수집 붕괴).
 - **생성일 제한을 두지 않는다 (소유자 결정, 2026-12-19)**: 찾으려는 것은 새로 만든 레포가 아니라 이번 주에 뜬 레포다. 처음 계획한 "최근 1년 생성" 조건은 만든 지 1년이 넘었지만 지금 급상승하는 도구를 빠뜨렸다. 측정값은 `docs/research/candidate-discovery.md` 참고.
 - 스타 하한, push 조건 같은 숫자는 구현자가 실제 실행으로 조정한다. 참고 수치(2026-10-25 측정, 최근 1년 생성 + 최근 7일 push): 키워드 묶음 1 기준 스타 200+ 2,623개, 500+ 1,499개, 1,000+ 938개.
