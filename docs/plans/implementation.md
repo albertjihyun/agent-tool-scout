@@ -77,7 +77,7 @@ tests/...                         모듈별 테스트, tests/fixtures/ 에 응�
 
 ```yaml
 owner_login: albertjihyun
-mention_owner: false
+mention_owner: true
 report:
   language: ko
   issue_title_format: "[주간 리포트] {year}년 {month}월 {week_of_month}주차"
@@ -104,12 +104,12 @@ inflation:
   max_open_issues: 5
 ```
 
-- [ ] **Step 1: 실패하는 테스트 작성** — `test_load_config_reads_defaults`(위 파일을 읽어 `cfg.limits.star_history_cap == 600`, `cfg.report.language == "ko"`, `len(cfg.search.keyword_queries) == 2`), `test_missing_key_raises`(`limits` 삭제한 임시 파일 → `ConfigError`), `test_invalid_language_raises`(`language: ""` → `ConfigError`).
-- [ ] **Step 2: 실패 확인** — Run: `pytest tests/test_config.py -v` / Expected: FAIL (`scout.config` 없음)
-- [ ] **Step 3: `pyproject.toml`(의존성 requests, PyYAML / dev: pytest, responses), `scout/config.py`, `config.yml`, `profile.md`(설계 7장의 초기 내용), `.gitignore`(`_data/`, `out/`, `reports/draft.md`, `__pycache__/`, `.venv/`) 작성**
-- [ ] **Step 4: 통과 확인** — Run: `pip install -e ".[dev]" && pytest -v` / Expected: 3 passed
-- [ ] **Step 5: `ci.yml` 작성** — `pull_request`와 main `push`에서 Python 3.12로 `pytest` 실행.
-- [ ] **Step 6: 커밋** — `git commit -m "build: 프로젝트 뼈대와 설정 로딩 추가"`
+- [x] **Step 1: 실패하는 테스트 작성** — `test_load_config_reads_defaults`(위 파일을 읽어 `cfg.limits.star_history_cap == 600`, `cfg.report.language == "ko"`, `len(cfg.search.keyword_queries) == 2`), `test_missing_key_raises`(`limits` 삭제한 임시 파일 → `ConfigError`), `test_invalid_language_raises`(`language: ""` → `ConfigError`).
+- [x] **Step 2: 실패 확인** — Run: `pytest tests/test_config.py -v` / Expected: FAIL (`scout.config` 없음)
+- [x] **Step 3: `pyproject.toml`(의존성 requests, PyYAML / dev: pytest, responses), `scout/config.py`, `config.yml`, `profile.md`(설계 7장의 초기 내용), `.gitignore`(`_data/`, `out/`, `reports/draft.md`, `__pycache__/`, `.venv/`) 작성**
+- [x] **Step 4: 통과 확인** — Run: `pip install -e ".[dev]" && pytest -v` / Expected: 3 passed
+- [x] **Step 5: `ci.yml` 작성** — `pull_request`와 main `push`에서 Python 3.12로 `pytest` 실행.
+- [x] **Step 6: 커밋** — `git commit -m "build: 프로젝트 뼈대와 설정 로딩 추가"`
 
 ### Task 2: 위험 확인 워크플로우 (설계 12장)
 
@@ -118,15 +118,15 @@ inflation:
 **Files:**
 - Create: `.github/workflows/risk-check.yml`, `docs/research/risk-checks.md`
 
-- [ ] **Step 1: 사용자 작업 안내** — 사용자가 로컬에서 `claude setup-token` 실행 → 레포 Settings > Secrets > Actions에 `CLAUDE_CODE_OAUTH_TOKEN` 등록. 완료를 확인받고 진행.
-- [ ] **Step 2: `risk-check.yml` 작성** — `workflow_dispatch` 전용, `permissions: issues: write`. 세 job:
+- [x] **Step 1: 사용자 작업 안내** — 사용자가 로컬에서 `claude setup-token` 실행 → 레포 Settings > Secrets > Actions에 `CLAUDE_CODE_OAUTH_TOKEN` 등록. 완료를 확인받고 진행.
+- [x] **Step 2: `risk-check.yml` 작성** — `workflow_dispatch` 전용, `permissions: issues: write`. 세 job:
   - `notify`: `GITHUB_TOKEN`으로 `POST /repos/{repo}/issues` (제목 `위험 확인: 알림 메일 테스트`).
   - `trendshift`: `curl -sS -o page.html -w "%{http_code}" https://trendshift.io/weekly`, 상태 코드와 크기, `"initialData"` 포함 여부를 job summary에 기록.
   - `claude`: `anthropics/claude-code-action@v1`, `claude_code_oauth_token`, prompt `"reports/draft.md 파일에 ok 라고만 쓰고 끝내라"`, `claude_args: --max-turns 3 --model sonnet`. 이어서 `cat reports/draft.md`.
-- [ ] **Step 3: PR 머지 후 수동 실행** — Run: `gh workflow run risk-check.yml` 후 `gh run watch` / Expected: 세 job 성공.
-- [ ] **Step 4: 결과 확인** — 사용자에게 네이버 메일 도착 여부 확인. claude.ai 설정 > 사용량에서 실행 전후 주간 사용량 변화 확인.
-- [ ] **Step 5: `docs/research/risk-checks.md`에 결과 기록** — 세 항목의 성공 여부, Trendshift 응답 코드, 사용량 변화. 실패 항목이 있으면 설계 12장의 대안을 적용할지 사용자와 정하고 기록.
-- [ ] **Step 6: 테스트 이슈 닫기, 커밋** — `git commit -m "docs: 위험 확인 결과 기록"`
+- [x] **Step 3: PR 머지 후 수동 실행** — Run: `gh workflow run risk-check.yml` 후 `gh run watch` / Expected: 세 job 성공.
+- [x] **Step 4: 결과 확인** — 사용자에게 네이버 메일 도착 여부 확인. claude.ai 설정 > 사용량에서 실행 전후 주간 사용량 변화 확인.
+- [x] **Step 5: `docs/research/risk-checks.md`에 결과 기록** — 세 항목의 성공 여부, Trendshift 응답 코드, 사용량 변화. 실패 항목이 있으면 설계 12장의 대안을 적용할지 사용자와 정하고 기록.
+- [x] **Step 6: 테스트 이슈 닫기, 커밋** — `git commit -m "docs: 위험 확인 결과 기록"`
 
 ### Task 3: GitHub 클라이언트
 
@@ -336,6 +336,7 @@ inflation:
   - `test_fallback_used_when_draft_missing`: 초안 없음 → 이슈 본문에 후보 이름들, `reported.json` 변화 없음.
   - `test_valid_draft_updates_reported_once_per_week`: 같은 run-date로 두 번 실행해도 `reported.json`의 해당 레포 항목은 1개. (Review Focus 2)
   - `test_rerun_overwrites_same_week_report_file`
+  - `test_issue_mentions_owner`: `mention_owner`가 true면 분석 성공·실패 리포트 모두 이슈 본문에 `@{owner_login}`이 있다. 멘션이 없으면 메일이 오지 않는다(`docs/research/risk-checks.md`).
   - `test_dry_run_does_not_create_issue`: 가짜 클라이언트 `create_issue` 호출 0회.
   - `test_empty_week_still_publishes`: 후보 0개·릴리스 0건 + 초안 없음 → 이슈 1개, 본문에 "해당 없음" 문구. (Review Focus 5)
 - [ ] **Step 2: 실패 확인** — Run: `pytest tests/test_publish.py -v` / Expected: FAIL
@@ -361,7 +362,7 @@ inflation:
   - 결과는 `reports/draft.md`에만 쓴다.
 - [ ] **Step 2: `.claude/settings.json` 작성** — `permissions.allow`: `Read`, `Write(reports/draft.md)`, `WebSearch`, `WebFetch`. `permissions.deny`: `Bash`, `Edit`.
 - [ ] **Step 3: `weekly.yml`에 analyze, publish 스텝 추가**
-  - analyze: `skip_analysis`가 false이고 모드가 `bootstrap`이 아닐 때. `anthropics/claude-code-action@v1`, `claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}`, prompt는 `prompts/weekly-report.md` 내용, `claude_args: --max-turns 40 --model sonnet`, `continue-on-error: true`. 실행 후 소요 시간과 결과(`steps.analyze.outcome`)를 job summary에 기록.
+  - analyze: `skip_analysis`가 false이고 모드가 `bootstrap`이 아닐 때. `anthropics/claude-code-action@v1`, `claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}`, prompt는 `prompts/weekly-report.md` 내용, `github_token: ${{ github.token }}`, `claude_args: --max-turns 40 --model sonnet`, `continue-on-error: true`. 액션이 실패 이유를 숨기므로 `risk-check.yml`의 "실패 이유 표시" 단계를 같은 방식으로 둔다. 실행 후 소요 시간과 결과(`steps.analyze.outcome`)를 job summary에 기록.
   - publish: 모드가 `bootstrap`이 아닐 때 항상 실행(`if: always()` 포함). `GITHUB_TOKEN` 전달.
   - commit-data: `full`일 때 publish 이후 실행하도록 순서 조정, 커밋 메시지 `chore(data): <iso_week_label> 리포트와 스냅샷 저장`.
   - `dry-run`이면 `_data/reports/`와 `reports/draft.md`도 아티팩트에 포함.

@@ -3,12 +3,19 @@ name: 위험 확인
 
 on:
   workflow_dispatch:
+    inputs:
+      check:
+        description: 실행할 확인 항목
+        type: choice
+        options: [all, notify, trendshift, claude]
+        default: all
 
 permissions: {}
 
 jobs:
   notify:
     name: 봇 이슈 알림 메일
+    if: inputs.check == 'all' || inputs.check == 'notify'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -19,13 +26,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           url=$(gh api "repos/$GITHUB_REPOSITORY/issues" \
-            -f title="위험 확인: 알림 메일 테스트" \
-            -f body="봇이 올린 이슈가 소유자 메일로 오는지 확인하는 테스트입니다. 확인 후 닫습니다." \
+            -f title="위험 확인: 멘션 알림 메일 테스트" \
+            -f body="@$GITHUB_REPOSITORY_OWNER 봇이 이슈에서 소유자를 멘션하면 메일이 오는지 확인하는 테스트입니다. 확인 후 닫습니다." \
             --jq .html_url)
           echo "테스트 이슈: $url" >> "$GITHUB_STEP_SUMMARY"
 
   trendshift:
     name: Trendshift 접속
+    if: inputs.check == 'all' || inputs.check == 'trendshift'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -43,6 +51,7 @@ jobs:
 
   claude:
     name: 구독 토큰으로 Claude 실행
+    if: inputs.check == 'all' || inputs.check == 'claude'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -69,3 +78,11 @@ jobs:
           grep -qx 'ok' reports/draft.md
           jq -r '.[] | select(.type == "result") | "턴 수: \(.num_turns), 소요 시간: \(.duration_ms / 1000)초"' \
             "$EXECUTION_FILE" >> "$GITHUB_STEP_SUMMARY"
+      - name: 실패 이유 표시
+        if: failure() && steps.claude.outcome == 'failure'
+        env:
+          EXECUTION_FILE: ${{ runner.temp }}/claude-execution-output.json
+        run: |
+          # 전체 출력은 공개 로그에 남기지 않고 마지막 결과 문구만, 긴 문자열은 가려서 보여 준다.
+          jq -r '.[] | select(.type == "result") | (.result // (.errors // [] | tostring))' "$EXECUTION_FILE" \
+            | sed -E 's/[A-Za-z0-9_+=-]{24,}/<가림>/g' | head -c 600 | tee -a "$GITHUB_STEP_SUMMARY"
