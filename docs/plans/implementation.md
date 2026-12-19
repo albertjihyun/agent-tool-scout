@@ -193,18 +193,18 @@ inflation:
 **Interfaces:**
 - Consumes: `GitHubClient.search_repos` (Task 3), `Config.search` (Task 1)
 - Produces:
-  - `enumerate_query(client: GitHubClient, base: str, star_floor: int) -> list[dict]` — `total_count > 1000`이면 스타 구간을 반으로 나눠 재귀 열거, 결과는 `full_name` 기준 중복 제거.
-  - `build_queries(cfg: SearchConfig, run_date: date) -> list[str]` — 키워드 쿼리 각각과 `topic:<t>`에 `pushed:>=…` 조건을 붙인다. 생성일 조건은 두지 않는다(설계 6.2).
+  - `enumerate_query(client: GitHubClient, base: str, star_floor: int) -> list[dict]` — `total_count > 1000`이면 마지막으로 받은 레포의 스타 수를 상한으로 삼아 이어서 검색, 결과는 `full_name` 기준 중복 제거. 구간을 더 좁힐 수 없으면 예외.
+  - `build_queries(cfg: SearchConfig, run_date: date) -> list[str]` — 키워드 쿼리 각각과 `topic:<t>`에 `pushed:>=…` 조건을 붙인다. 스타 조건은 `enumerate_query`가 붙인다. 생성일 조건은 두지 않는다(설계 6.2).
   - `collect_search_pool(client, cfg, run_date) -> dict[str, dict]` (`full_name` → 검색 item)
 
-- [ ] **Step 1: 실패하는 테스트 작성** (가짜 클라이언트로 `total_count` 제어)
-  - `test_build_queries_adds_date_filters`: run 2026-11-09 → 첫 쿼리가 `pushed:>=2026-11-02 stars:>=200`을 포함하고 `created:`는 없음, 토픽 7개 쿼리 포함, 총 9개.
-  - `test_enumerate_splits_when_over_1000`: `stars:>=200` 전체 1,500 → `stars:200..X`와 `stars:>X` 두 구간으로 나뉘어 호출되고 결과 합집합 반환.
+- [x] **Step 1: 실패하는 테스트 작성** (가짜 클라이언트로 `total_count` 제어)
+  - `test_build_queries_adds_push_filter_without_created`: run 2026-11-09 → 키워드와 토픽 쿼리 모두 `pushed:>=2026-11-02`를 포함하고 `created:`는 없음.
+  - `test_enumerate_continues_below_last_result_when_over_1000`: 전체 2,500개 → 세 번에 나눠 검색하고 빠짐없이 반환.
   - `test_enumerate_dedupes_across_ranges`: 경계에 걸린 레포가 한 번만 나온다.
-- [ ] **Step 2: 실패 확인** — Run: `pytest tests/test_search.py -v` / Expected: FAIL
-- [ ] **Step 3: 구현** — 분할 기준은 현재 구간의 스타 하한과 그 구간 첫 페이지 최대 스타의 중간값.
-- [ ] **Step 4: 통과 확인** — Expected: 3 passed
-- [ ] **Step 5: 커밋** — `git commit -m "feat(collect): 1,000개 제한을 나눠 넘는 검색 풀 열거 추가"`
+- [x] **Step 2: 실패 확인** — Run: `pytest tests/test_search.py -v` / Expected: FAIL
+- [x] **Step 3: 구현** — 구간을 반으로 나누면 1,000개를 넘는 구간의 결과를 버리고 다시 받아야 해서, 받은 결과에 이어서 검색하는 방식으로 바꿨다.
+- [x] **Step 4: 통과 확인** — Expected: 6 passed
+- [x] **Step 5: 커밋** — `git commit -m "feat(collect): 1,000개 제한을 나눠 넘는 검색 풀 열거 추가"`
 
 ### Task 6: Trendshift 파서
 
@@ -278,7 +278,7 @@ inflation:
 - [ ] **Step 1: `data` 고아 브랜치 생성** — 로컬에서 `git switch --orphan data && git rm -rf . && mkdir -p data/snapshots reports && echo "{}" > data/reported.json` 후 `.gitkeep` 추가, 커밋 `chore: data 브랜치 초기화`, `git push -u origin data`, `git switch main`. (사용자 승인을 받은 1회성 작업. 이후 사람은 `data`에 커밋하지 않는다.)
 - [ ] **Step 2: `data` 브랜치 보호 규칙 추가** — `gh api -X POST repos/albertjihyun/agent-tool-scout/rulesets`로 이름 `protect-data`, 대상 `refs/heads/data`, 규칙 `non_fast_forward`, `deletion`.
 - [ ] **Step 3: `weekly.yml` 작성**
-  - 트리거: `schedule: cron "17 23 * * 0"`, `workflow_dispatch` 입력 `mode`(choice: `dry-run` 기본, `bootstrap`, `full`), `skip_analysis`(boolean, 기본 false).
+  - 트리거: `schedule: cron "17 0 * * 1"`, `workflow_dispatch` 입력 `mode`(choice: `dry-run` 기본, `bootstrap`, `full`), `skip_analysis`(boolean, 기본 false).
   - 실제 모드: 스케줄이면 `full`, 아니면 입력값.
   - `permissions: contents: write, issues: write`. `concurrency: weekly` (동시 실행 방지).
   - 스텝: main 체크아웃 → `data` 브랜치를 `_data`에 체크아웃 → Python 설치 → `pip install .` → `run-date`는 실행 시점 UTC 날짜 → `python -m scout.collect ...`.
