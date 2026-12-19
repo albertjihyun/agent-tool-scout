@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-tool-scout"
+version = "0.1.0"
+description = "주간 AI 에이전트 도구 리포트 파이프라인"
+requires-python = ">=3.12"
+dependencies = ["requests>=2.32", "PyYAML>=6.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "responses>=0.25"]
+
+[tool.setuptools]
+packages = ["scout"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,28 @@
+# 개인 설정. 포크해서 쓸 때는 이 파일과 profile.md를 고친다.
+owner_login: albertjihyun
+mention_owner: false
+report:
+  language: ko
+  issue_title_format: "[주간 리포트] {year}년 {month}월 {week_of_month}주차"
+  analysis_failed_prefix: "[분석 실패]"
+  label: weekly-report
+search:
+  keyword_queries:
+    - "claude OR skill OR skills OR mcp OR codex OR agentic in:name,description"
+    - "agent OR agents OR cursor OR copilot OR opencode OR harness in:name,description"
+  topics: [claude-code, agent-skills, mcp, mcp-server, ai-agents, codex, claude-skills]
+  star_floor: 200
+  created_within_days: 365
+  pushed_within_days: 7
+  relevance_pattern: "claude|anthropic|\\bmcp\\b|skill|agent|codex|cursor|copilot|llm|opencode"
+limits:
+  star_history_cap: 600
+  candidates_for_agent: 30
+  trendshift_min_entries: 15
+  baseline_skew_days: 3
+  max_tools: 5
+  max_appendix: 3
+inflation:
+  min_weekly_gain: 1000
+  max_fork_ratio: 0.01
+  max_open_issues: 5
