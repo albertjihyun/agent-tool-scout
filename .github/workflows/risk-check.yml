@@ -36,18 +36,35 @@ jobs:
     if: inputs.check == 'all' || inputs.check == 'trendshift'
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      contents: read
     steps:
-      - name: 주간 페이지 요청
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install .
+      - name: 지난주 목록 읽기
+        shell: python
         run: |
-          code=$(curl -sS --max-time 60 -o page.html -w "%{http_code}" https://trendshift.io/weekly)
-          size=$(wc -c < page.html)
-          found=$(grep -q 'initialData' page.html && echo yes || echo no)
-          {
-            echo "| 상태 코드 | 크기(바이트) | initialData |"
-            echo "|---|--:|---|"
-            echo "| $code | $size | $found |"
-          } >> "$GITHUB_STEP_SUMMARY"
-          test "$code" = 200 && test "$found" = yes
+          import os
+          import sys
+          from datetime import UTC, datetime
+
+          import requests
+
+          from scout.trendshift import fetch_trendshift, weekly_url
+          from scout.window import window_for
+
+          url = weekly_url(window_for(datetime.now(UTC).date()))
+          entries, failure = fetch_trendshift(requests.Session(), url)
+          result = f"{url}: {len(entries)}개, 실패 이유: {failure or '없음'}"
+          print(result)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+              print(result, file=summary)
+          sys.exit(1 if failure else 0)
 
   claude:
     name: 구독 토큰으로 Claude 실행

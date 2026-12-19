@@ -213,18 +213,18 @@ inflation:
 - Test: `tests/test_trendshift.py`
 
 **Interfaces:**
-- Produces: `@dataclass class TrendEntry: full_name: str; description: str; stars: int; stars_gained: int; created_at: str`, `parse_trendshift(html: str) -> list[TrendEntry]`, `fetch_trendshift(session, urls: list[str]) -> tuple[list[TrendEntry], str | None]` (entries, 실패 사유)
+- Produces: `@dataclass class TrendEntry: full_name: str; description: str; stars: int; stars_gained: int; created_at: str`, `parse_trendshift(html: str) -> list[TrendEntry]`, `weekly_url(window: Window) -> str` (완료된 주의 주소), `fetch_trendshift(session, url: str) -> tuple[list[TrendEntry], str | None]` (entries, 실패 사유). 요청할 때 `weekly-report-bot/1.0`이라고 밝힌다. `requests`의 기본 이름은 403으로 막힌다.
 
 파싱: `self.__next_f.push([1,"..."])`의 문자열 인자를 모두 JSON 디코드해 이어 붙이고, `"initialData":` 뒤의 JSON 배열을 `json.JSONDecoder().raw_decode`로 읽는다. 필드 매핑은 `docs/research/global-top-sources.md` 참고.
 
-- [ ] **Step 1: 실패하는 테스트 작성**
+- [x] **Step 1: 실패하는 테스트 작성**
   - `test_parse_fixture_returns_25_entries`: 픽스처 → 25개, 첫 항목 `full_name`에 `/` 포함, `stars_gained > 0`.
   - `test_parse_returns_empty_on_unknown_markup`: `"<html></html>"` → `[]`.
   - `test_fetch_reports_failure_reason`: 500 응답 → `([], "HTTP 500")`.
-- [ ] **Step 2: 실패 확인** — Run: `pytest tests/test_trendshift.py -v` / Expected: FAIL
-- [ ] **Step 3: 구현**
-- [ ] **Step 4: 통과 확인** — Expected: 3 passed
-- [ ] **Step 5: 커밋** — `git commit -m "feat(collect): Trendshift 주간·일간 목록 파서 추가"`
+- [x] **Step 2: 실패 확인** — Run: `pytest tests/test_trendshift.py -v` / Expected: FAIL
+- [x] **Step 3: 구현**
+- [x] **Step 4: 통과 확인** — Expected: 10 passed
+- [x] **Step 5: 커밋** — `git commit -m "feat(collect): Trendshift 주간 목록 파서 추가"`
 
 ### Task 7: 후보 조립과 수집 CLI
 
