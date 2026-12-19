@@ -26,8 +26,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           url=$(gh api "repos/$GITHUB_REPOSITORY/issues" \
-            -f title="위험 확인: 알림 메일 테스트" \
-            -f body="봇이 올린 이슈가 소유자 메일로 오는지 확인하는 테스트입니다. 확인 후 닫습니다." \
+            -f title="위험 확인: 멘션 알림 메일 테스트" \
+            -f body="@$GITHUB_REPOSITORY_OWNER 봇이 이슈에서 소유자를 멘션하면 메일이 오는지 확인하는 테스트입니다. 확인 후 닫습니다." \
             --jq .html_url)
           echo "테스트 이슈: $url" >> "$GITHUB_STEP_SUMMARY"
 
