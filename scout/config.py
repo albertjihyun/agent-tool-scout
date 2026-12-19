@@ -25,7 +25,6 @@ class SearchConfig:
     keyword_queries: list[str]
     topics: list[str]
     star_floor: int
-    created_within_days: int
     pushed_within_days: int
     relevance_pattern: str
 
