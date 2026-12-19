@@ -1,0 +1,71 @@
+# 설계 12장의 위험 확인용. 수동으로만 실행한다.
+name: 위험 확인
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  notify:
+    name: 봇 이슈 알림 메일
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: 테스트 이슈 생성
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          url=$(gh api "repos/$GITHUB_REPOSITORY/issues" \
+            -f title="위험 확인: 알림 메일 테스트" \
+            -f body="봇이 올린 이슈가 소유자 메일로 오는지 확인하는 테스트입니다. 확인 후 닫습니다." \
+            --jq .html_url)
+          echo "테스트 이슈: $url" >> "$GITHUB_STEP_SUMMARY"
+
+  trendshift:
+    name: Trendshift 접속
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: 주간 페이지 요청
+        run: |
+          code=$(curl -sS --max-time 60 -o page.html -w "%{http_code}" https://trendshift.io/weekly)
+          size=$(wc -c < page.html)
+          found=$(grep -q 'initialData' page.html && echo yes || echo no)
+          {
+            echo "| 상태 코드 | 크기(바이트) | initialData |"
+            echo "|---|--:|---|"
+            echo "| $code | $size | $found |"
+          } >> "$GITHUB_STEP_SUMMARY"
+          test "$code" = 200 && test "$found" = yes
+
+  claude:
+    name: 구독 토큰으로 Claude 실행
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: mkdir -p reports
+      - name: Claude 실행
+        id: claude
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          # GitHub App을 설치하지 않으므로 기본 토큰을 직접 넘긴다.
+          github_token: ${{ github.token }}
+          prompt: "reports/draft.md 파일에 ok 라고만 쓰고 끝내라"
+          claude_args: --max-turns 3 --model sonnet --allowedTools Write
+      - name: 결과 확인
+        env:
+          EXECUTION_FILE: ${{ steps.claude.outputs.execution_file }}
+        run: |
+          cat reports/draft.md
+          grep -qx 'ok' reports/draft.md
+          jq -r '.[] | select(.type == "result") | "턴 수: \(.num_turns), 소요 시간: \(.duration_ms / 1000)초"' \
+            "$EXECUTION_FILE" >> "$GITHUB_STEP_SUMMARY"
