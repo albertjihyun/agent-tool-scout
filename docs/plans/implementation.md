@@ -171,7 +171,7 @@ inflation:
 
 `gain_from_history` 알고리즘: 각 주 객체의 `week`(unix 초, UTC)를 그 주 일요일 날짜로 보고, `days[i]`를 `week_date + i일`에 배정한다. 날짜가 `window.start <= d < window.end`인 값만 합한다.
 
-- [ ] **Step 1: 실패하는 테스트 작성**
+- [x] **Step 1: 실패하는 테스트 작성**
   - `test_window_for_monday`: `window_for(date(2026,11,9))` → `Window(date(2026,11,2), date(2026,11,9))`, `iso_week_label() == "2026-W45"`.
   - `test_gain_from_history_spans_two_weeks`: 일요일 2026-11-01 주 `days=[1,2,3,4,5,6,7]`, 2026-11-08 주 `days=[10,0,0,0,0,0,0]`, 기간 11/2~11/9 → `2+3+4+5+6+7+10 == 37`.
   - `test_gain_from_history_new_repo_single_week`: 주 하나만 있어도 기간 내 값만 합산.
@@ -179,10 +179,10 @@ inflation:
   - `test_pick_baseline_none_when_out_of_skew`: 후보 `[10/20]` → None.
   - `test_pick_baseline_ignores_same_week_rerun`: 후보에 `11/8`(1일 전) 포함돼도 `11/2`를 고른다. (Review Focus 2)
   - `test_gain_from_snapshots_scales_interval`: `(1100, 1000, 8)` → `88`. `(900, 1000, 7)` → `0`.
-- [ ] **Step 2: 실패 확인** — Run: `pytest tests/test_window.py tests/test_stars.py -v` / Expected: FAIL
-- [ ] **Step 3: 구현**
-- [ ] **Step 4: 통과 확인** — Expected: 7 passed
-- [ ] **Step 5: 커밋** — `git commit -m "feat(collect): 7일 기간과 스타 증가량 계산 추가"`
+- [x] **Step 2: 실패 확인** — Run: `pytest tests/test_window.py tests/test_stars.py -v` / Expected: FAIL
+- [x] **Step 3: 구현**
+- [x] **Step 4: 통과 확인** — Expected: 12 passed
+- [x] **Step 5: 커밋** — `git commit -m "feat(collect): 7일 기간과 스타 증가량 계산 추가"`
 
 ### Task 5: 검색 풀 열거
 
