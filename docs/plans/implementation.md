@@ -278,10 +278,10 @@ inflation:
 - Consumes: `python -m scout.collect` (Task 7)
 - Produces: `weekly.yml`의 job 구조 `collect → analyze → publish` 중 `collect` job과 `commit-data` 스텝. Task 11이 나머지를 채운다.
 
-- [ ] **Step 1: `data` 고아 브랜치 생성** — 로컬에서 `git switch --orphan data && git rm -rf . && mkdir -p data/snapshots reports && echo "{}" > data/reported.json` 후 `.gitkeep` 추가, 커밋 `chore: data 브랜치 초기화`, `git push -u origin data`, `git switch main`. (사용자 승인을 받은 1회성 작업. 이후 사람은 `data`에 커밋하지 않는다.)
-- [ ] **Step 2: `data` 브랜치 보호 규칙 추가** — `gh api -X POST repos/albertjihyun/agent-tool-scout/rulesets`로 이름 `protect-data`, 대상 `refs/heads/data`, 규칙 `non_fast_forward`, `deletion`.
-- [ ] **Step 3: `weekly.yml` 작성**
-  - 트리거: `schedule: cron "17 0 * * 1"`, `workflow_dispatch` 입력 `mode`(choice: `dry-run` 기본, `bootstrap`, `full`), `skip_analysis`(boolean, 기본 false).
+- [x] **Step 1: `data` 고아 브랜치 생성** — 작업 폴더의 파일을 건드리지 않도록 `git worktree add --orphan -b data <임시 경로>`에서 만든다. `mkdir -p data/snapshots reports && echo "{}" > data/reported.json` 후 `.gitkeep` 추가, 커밋 `chore: data 브랜치 초기화`, `git push -u origin data`, `git switch main`. (사용자 승인을 받은 1회성 작업. 이후 사람은 `data`에 커밋하지 않는다.)
+- [x] **Step 2: `data` 브랜치 보호 규칙 추가** — `gh api -X POST repos/albertjihyun/agent-tool-scout/rulesets`로 이름 `protect-data`, 대상 `refs/heads/data`, 규칙 `non_fast_forward`, `deletion`.
+- [x] **Step 3: `weekly.yml` 작성**
+  - 트리거: `schedule: cron "17 0 * * 1"`, `workflow_dispatch` 입력 `mode`(choice: `dry-run` 기본, `bootstrap`, `full`). `skip_analysis`(boolean, 기본 false)는 분석 단계가 생기는 Task 11에서 추가한다.
   - 실제 모드: 스케줄이면 `full`, 아니면 입력값.
   - `permissions: contents: write, issues: write`. `concurrency: weekly` (동시 실행 방지).
   - 스텝: main 체크아웃 → `data` 브랜치를 `_data`에 체크아웃 → Python 설치 → `pip install .` → `run-date`는 실행 시점 UTC 날짜 → `python -m scout.collect ...`.
