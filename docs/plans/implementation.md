@@ -235,18 +235,21 @@ inflation:
 **Interfaces:**
 - Consumes: Task 3~6의 함수 전부, `load_config`
 - Produces:
-  - `resolve_gains(pool: dict[str, dict], baseline: dict[str, int] | None, interval_days: int | None, window: Window, client: GitHubClient, cap: int, trend_gains: dict[str, int]) -> tuple[dict[str, int], dict]` (레포별 증가량, 메타: `history_lookups`, `cap_hit`, `skipped_404`)
+  - `resolve_gains(pool: dict[str, dict], baseline: dict[str, int] | None, interval_days: int | None, window: Window, client: GitHubClient, cap: int, trend_gains: dict[str, int]) -> tuple[dict[str, int], dict]` (레포별 증가량, 메타: `history_lookups`, `cap_hit`, `unresolved`, `skipped_404`)
   - `classify_hint(paths: list[str], topics: list[str]) -> str | None` (`"skill" | "plugin" | "mcp-server" | None`)
   - `is_inflation_suspect(gain: int, forks: int, open_issues: int, cfg: InflationConfig) -> bool`
-  - `build_candidates(...) -> list[dict]` (상위 `candidates_for_agent`개, 각 항목 키: `full_name, url, description, topics, stars, gain_7d, forks, open_issues, pushed_at, created_at, license, homepage, category_hint, inflation_suspect`)
+  - `relevant_trend_entries(entries, pattern) -> list[TrendEntry]` (이름이나 설명이 `relevance_pattern`에 맞는 항목만)
+  - `build_candidates(pool, gains, reported, client, limit, inflation) -> list[dict]` (상위 `candidates_for_agent`개, 각 항목 키: `full_name, url, description, topics, stars, gain_7d, forks, open_issues, pushed_at, created_at, license, homepage, category_hint, inflation_suspect`)
   - CLI: `python -m scout.collect --config config.yml --data-dir _data --run-date YYYY-MM-DD --mode {dry-run,bootstrap,full}`
     - 모든 모드: 풀 수집 후 `_data/data/snapshots/<run-date>.json` 기록 (`{"date", "repos": {full_name: {"stars", "created_at"}}}`).
     - `bootstrap`: 스냅샷만 쓰고 종료.
+    - 기준 스냅샷은 이번 스냅샷을 쓰기 전에 고른다. Trendshift는 실패하거나 `trendshift_min_entries`개 미만이면 쓰지 않고 이유를 `meta.trendshift_failure`에 남긴다.
+    - 릴리스는 한 페이지(100개)가 모두 기간 안이면 일부가 빠졌을 수 있으므로 예외로 실패시킨다.
     - 그 외: `_data/data/candidates.json` 기록 (`{"window": {...}, "tools": [...], "claude_code_releases": [...], "meta": {...}}`).
 
 `resolve_gains` 규칙: 기준 스냅샷에 있으면 스냅샷 비교. 없고 `created_at >= window.start`면 현재 스타 수. 그 외는 현재 스타 내림차순으로 스타 히스토리 조회(상한까지), 404면 건너뜀. 상한을 넘은 레포는 `trend_gains`에 값이 있으면 그 값, 없으면 순위에서 제외.
 
-- [ ] **Step 1: 실패하는 테스트 작성** (`test_candidates.py`)
+- [x] **Step 1: 실패하는 테스트 작성** (`test_candidates.py`)
   - `test_resolve_uses_snapshot_diff_when_in_baseline`
   - `test_resolve_new_repo_created_in_window_uses_total_stars`
   - `test_resolve_caps_history_lookups_and_falls_back_to_trendshift`: cap=1, 기준 없는 레포 3개 → 스타 많은 1개만 조회, 1개는 trend 값, 1개 제외, `meta["cap_hit"] is True`.
@@ -255,16 +258,16 @@ inflation:
   - `test_classify_hint`: `["skills/x/SKILL.md"]` → `"skill"`, `[".claude-plugin/plugin.json"]` → `"plugin"`, 토픽 `mcp-server` → `"mcp-server"`, 그 외 None.
   - `test_inflation_suspect`: `(5000, 10, 0)` → True, `(5000, 400, 30)` → False, `(500, 0, 0)` → False.
   - `test_trendshift_entries_filtered_by_relevance_pattern`: 설명에 키워드 없는 Trendshift 항목은 풀에 들어오지 않는다.
-- [ ] **Step 2: 실패하는 테스트 작성** (`test_collect.py`, 클라이언트·Trendshift를 가짜로 주입)
+- [x] **Step 2: 실패하는 테스트 작성** (`test_collect.py`, 클라이언트·Trendshift를 가짜로 주입)
   - `test_bootstrap_writes_snapshot_only`
   - `test_full_writes_candidates_and_snapshot`: `candidates.json`에 `window`, `tools`, `claude_code_releases`, `meta.trendshift_ok` 존재.
   - `test_empty_week_writes_empty_lists`: 풀이 비고 릴리스 0건 → `tools == []`, `claude_code_releases == []`, 예외 없음. (Review Focus 5)
   - `test_releases_filtered_to_window`: `published_at`이 기간 밖인 릴리스 제외.
-- [ ] **Step 3: 실패 확인** — Run: `pytest tests/test_candidates.py tests/test_collect.py -v` / Expected: FAIL
-- [ ] **Step 4: 구현** — 보강은 검색 item 필드를 쓰고, Trendshift에서만 온 레포는 `client.repo()`로 채운다. 분류 힌트는 최종 후보에 대해서만 `tree_paths`를 호출한다.
-- [ ] **Step 5: 통과 확인** — Run: `pytest -v` / Expected: 전체 통과
-- [ ] **Step 6: 로컬 실측** — Run: `GITHUB_TOKEN=... python -m scout.collect --config config.yml --data-dir /tmp/scout-data --run-date 2026-11-09 --mode dry-run` / Expected: 후보 50개 이하, `meta`에 호출 수와 `incomplete_searches` 기록, core 호출 1,000회 미만. 풀 크기와 호출 수를 PR 본문에 적는다.
-- [ ] **Step 7: 커밋** — `git commit -m "feat(collect): 후보 조립과 수집 CLI 추가"`
+- [x] **Step 3: 실패 확인** — Run: `pytest tests/test_candidates.py tests/test_collect.py -v` / Expected: FAIL
+- [x] **Step 4: 구현** — 보강은 검색 item 필드를 쓰고, Trendshift에서만 온 레포는 `client.repo()`로 채운다. 분류 힌트는 최종 후보에 대해서만 `tree_paths`를 호출한다.
+- [x] **Step 5: 통과 확인** — Run: `pytest -v` / Expected: 전체 통과
+- [x] **Step 6: 로컬 실측** — Run: `GITHUB_TOKEN=... python -m scout.collect --config config.yml --data-dir /tmp/scout-data --run-date 2026-11-09 --mode dry-run` / Expected: 후보 50개 이하, `meta`에 호출 수와 `incomplete_searches` 기록, core 호출 1,000회 미만. 풀 크기와 호출 수를 PR 본문에 적는다.
+- [x] **Step 7: 커밋** — `git commit -m "feat(collect): 후보 조립과 수집 CLI 추가"`
 
 ### Task 8: data 브랜치와 수집 워크플로우 (부트스트랩 시작)
 

@@ -1,0 +1,128 @@
+"""후보 풀에서 증가량을 정하고, 에이전트에게 넘길 후보를 고른다."""
+
+import re
+from datetime import date
+
+from scout.config import InflationConfig
+from scout.github import GitHubClient
+from scout.stars import gain_from_history, gain_from_snapshots
+from scout.trendshift import TrendEntry
+from scout.window import Window
+
+
+def relevant_trend_entries(entries: list[TrendEntry], pattern: str) -> list[TrendEntry]:
+    """Trendshift는 전체 GitHub 목록이라 이름이나 설명이 관련 있는 것만 남긴다."""
+    matcher = re.compile(pattern, re.IGNORECASE)
+    return [e for e in entries if matcher.search(f"{e.full_name} {e.description}")]
+
+
+def resolve_gains(
+    pool: dict[str, dict],
+    baseline: dict[str, int] | None,
+    interval_days: int | None,
+    window: Window,
+    client: GitHubClient,
+    cap: int,
+    trend_gains: dict[str, int],
+) -> tuple[dict[str, int], dict]:
+    """레포별 7일 증가량. 값을 정할 수 없는 레포는 결과에서 빠진다."""
+    baseline = baseline or {}
+    gains: dict[str, int] = {}
+    need_history: list[dict] = []
+    for name, item in pool.items():
+        if name in baseline and interval_days:
+            gains[name] = gain_from_snapshots(
+                item["stargazers_count"], baseline[name], interval_days
+            )
+        elif date.fromisoformat(item["created_at"][:10]) >= window.start:
+            # 기간 중에 생긴 레포는 지금까지의 스타가 모두 이번 기간의 증가량이다.
+            gains[name] = item["stargazers_count"]
+        else:
+            need_history.append(item)
+
+    # 조회 상한이 있으므로 이미 스타가 많은 레포부터 조회한다.
+    need_history.sort(key=lambda item: -item["stargazers_count"])
+    skipped: list[str] = []
+    for item in need_history[:cap]:
+        weeks = client.star_history(item["full_name"])
+        if weeks is None:
+            skipped.append(item["full_name"])
+        else:
+            gains[item["full_name"]] = gain_from_history(weeks, window)
+    for item in need_history[cap:]:
+        if item["full_name"] in trend_gains:
+            gains[item["full_name"]] = trend_gains[item["full_name"]]
+
+    meta = {
+        "history_lookups": min(cap, len(need_history)),
+        "cap_hit": len(need_history) > cap,
+        "unresolved": max(0, len(need_history) - cap)
+        - sum(item["full_name"] in trend_gains for item in need_history[cap:]),
+        "skipped_404": skipped,
+    }
+    return gains, meta
+
+
+def classify_hint(paths: list[str], topics: list[str]) -> str | None:
+    """파일 구조와 토픽으로 확실히 알 수 있는 분류만 정한다. 나머지는 에이전트가 판단한다."""
+    if any(path.startswith(".claude-plugin/") for path in paths):
+        return "plugin"
+    if any(path.rsplit("/", 1)[-1] == "SKILL.md" for path in paths):
+        return "skill"
+    if "mcp-server" in topics:
+        return "mcp-server"
+    return None
+
+
+def is_inflation_suspect(
+    gain: int, forks: int, open_issues: int, cfg: InflationConfig
+) -> bool:
+    """스타는 많이 늘었는데 포크와 이슈가 거의 없으면 실제로 쓰는 사람이 적다고 본다."""
+    return (
+        gain >= cfg.min_weekly_gain
+        and forks <= gain * cfg.max_fork_ratio
+        and open_issues <= cfg.max_open_issues
+    )
+
+
+def build_candidates(
+    pool: dict[str, dict],
+    gains: dict[str, int],
+    reported: dict,
+    client: GitHubClient,
+    limit: int,
+    inflation: InflationConfig,
+) -> list[dict]:
+    """이미 소개한 레포를 빼고 증가량 상위 limit개를 보강해서 돌려준다."""
+    ranked = sorted(
+        (name for name in gains if name not in reported),
+        key=lambda name: (-gains[name], name),
+    )[:limit]
+
+    candidates = []
+    for name in ranked:
+        item = pool[name]
+        topics = item.get("topics") or []
+        paths = client.tree_paths(name, item["default_branch"]) or []
+        license_info = item.get("license") or {}
+        candidates.append(
+            {
+                "full_name": name,
+                "url": item["html_url"],
+                "description": item.get("description") or "",
+                "topics": topics,
+                "stars": item["stargazers_count"],
+                "gain_7d": gains[name],
+                "forks": item["forks_count"],
+                "open_issues": item["open_issues_count"],
+                "pushed_at": item["pushed_at"],
+                "created_at": item["created_at"],
+                "license": license_info.get("spdx_id"),
+                "homepage": item.get("homepage") or "",
+                "category_hint": classify_hint(paths, topics),
+                "inflation_suspect": is_inflation_suspect(
+                    gains[name], item["forks_count"], item["open_issues_count"], inflation
+                ),
+            }
+        )
+    return candidates
