@@ -79,6 +79,9 @@ def run(
     )
     reported_path = data / "reported.json"
     reported = json.loads(reported_path.read_text("utf-8")) if reported_path.exists() else {}
+    # 같은 주에 다시 실행하면 이번 주에 고른 레포도 다시 후보가 되어야 같은 리포트가 나온다.
+    week = window.iso_week_label()
+    reported = {name: entry for name, entry in reported.items() if entry.get("week") != week}
     tools = build_candidates(
         pool, gains, reported, client, cfg.limits.candidates_for_agent, cfg.inflation
     )
