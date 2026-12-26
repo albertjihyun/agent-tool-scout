@@ -2,10 +2,10 @@ from datetime import UTC, date, datetime
 
 from scout.candidates import (
     build_candidates,
-    classify_hint,
     is_inflation_suspect,
     relevant_trend_entries,
     resolve_gains,
+    structure_signals,
 )
 from scout.config import InflationConfig
 from scout.trendshift import TrendEntry
@@ -118,7 +118,9 @@ def test_build_fills_enrichment_fields_and_hints():
             open_issues_count=0,
         )
     }
-    client = FakeClient(trees={"a/skill": ["README.md", "skills/x/SKILL.md"]})
+    client = FakeClient(
+        trees={"a/skill": ["README.md", "skills/x/SKILL.md", "skills/y/SKILL.md"]}
+    )
 
     [tool] = build_candidates(
         pool, {"a/skill": 3000}, reported={}, client=client, limit=50, inflation=INFLATION
@@ -137,7 +139,7 @@ def test_build_fills_enrichment_fields_and_hints():
         "created_at": "2025-01-01T00:00:00Z",
         "license": None,
         "homepage": "",
-        "category_hint": "skill",
+        "structure": {"skill_md_files": 2, "claude_plugin": False, "mcp_server_topic": False},
         "inflation_suspect": True,
     }
 
@@ -150,20 +152,35 @@ def test_build_survives_missing_tree():
         pool, {"a/b": 10}, reported={}, client=FakeClient(), limit=50, inflation=INFLATION
     )
 
-    assert tool["category_hint"] == "mcp-server"
+    assert tool["structure"] == {
+        "skill_md_files": 0,
+        "claude_plugin": False,
+        "mcp_server_topic": True,
+    }
 
 
-def test_classify_hint():
-    assert classify_hint(["skills/x/SKILL.md"], []) == "skill"
-    assert classify_hint(["SKILL.md"], []) == "skill"
-    assert classify_hint([".claude-plugin/plugin.json"], []) == "plugin"
-    assert classify_hint(["src/main.py"], ["mcp-server"]) == "mcp-server"
-    assert classify_hint(["docs/SKILL.md.bak", "README.md"], ["mcp"]) is None
+def test_structure_signals_report_facts_only():
+    """큰 개발 도구도 자체 개발용 SKILL.md를 두므로 분류하지 않고 사실만 센다."""
+    paths = [
+        ".claude-plugin/plugin.json",
+        "SKILL.md",
+        ".agents/skills/a/SKILL.md",
+        "docs/SKILL.md.bak",
+    ]
+
+    assert structure_signals(paths, ["mcp-server"]) == {
+        "skill_md_files": 2,
+        "claude_plugin": True,
+        "mcp_server_topic": True,
+    }
 
 
-def test_classify_hint_prefers_plugin_over_skill():
-    """플러그인 안에 스킬이 들어 있는 경우가 많다."""
-    assert classify_hint([".claude-plugin/plugin.json", "skills/a/SKILL.md"], []) == "plugin"
+def test_structure_signals_empty():
+    assert structure_signals([], ["mcp"]) == {
+        "skill_md_files": 0,
+        "claude_plugin": False,
+        "mcp_server_topic": False,
+    }
 
 
 def test_inflation_suspect():
