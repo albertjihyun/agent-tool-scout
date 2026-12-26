@@ -63,15 +63,17 @@ def resolve_gains(
     return gains, meta
 
 
-def classify_hint(paths: list[str], topics: list[str]) -> str | None:
-    """파일 구조와 토픽으로 확실히 알 수 있는 분류만 정한다. 나머지는 에이전트가 판단한다."""
-    if any(path.startswith(".claude-plugin/") for path in paths):
-        return "plugin"
-    if any(path.rsplit("/", 1)[-1] == "SKILL.md" for path in paths):
-        return "skill"
-    if "mcp-server" in topics:
-        return "mcp-server"
-    return None
+def structure_signals(paths: list[str], topics: list[str]) -> dict:
+    """레포 구조에서 확인할 수 있는 사실만 돌려준다. 분류는 에이전트가 README를 읽고 정한다.
+
+    큰 개발 도구도 자체 개발용 SKILL.md를 레포 안에 두는 경우가 많아서, 파일이 있다는
+    사실만으로는 그 레포가 스킬인지 알 수 없다.
+    """
+    return {
+        "skill_md_files": sum(path.rsplit("/", 1)[-1] == "SKILL.md" for path in paths),
+        "claude_plugin": any(path.startswith(".claude-plugin/") for path in paths),
+        "mcp_server_topic": "mcp-server" in topics,
+    }
 
 
 def is_inflation_suspect(
@@ -119,7 +121,7 @@ def build_candidates(
                 "created_at": item["created_at"],
                 "license": license_info.get("spdx_id"),
                 "homepage": item.get("homepage") or "",
-                "category_hint": classify_hint(paths, topics),
+                "structure": structure_signals(paths, topics),
                 "inflation_suspect": is_inflation_suspect(
                     gains[name], item["forks_count"], item["open_issues_count"], inflation
                 ),

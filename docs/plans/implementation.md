@@ -47,7 +47,7 @@ scout/window.py                   7일 기간 계산
 scout/stars.py                    스타 히스토리 합산, 스냅샷 비교, 기준 스냅샷 선택
 scout/search.py                   검색 쿼리 열거 (1,000개 제한 분할)
 scout/trendshift.py               Trendshift 페이지 파싱
-scout/candidates.py               증가량 결정, 제외, 순위, 보강, 분류 힌트, 부풀리기 표시
+scout/candidates.py               증가량 결정, 제외, 순위, 보강, 구조 신호, 부풀리기 표시
 scout/collect.py                  1단계 CLI: 풀 → 스냅샷 + candidates.json
 scout/report.py                   리포트 마커, 검증, 정리
 scout/publish.py                  3단계 CLI: 검증 → 리포트 저장 → 이력 → 이슈
@@ -236,10 +236,10 @@ inflation:
 - Consumes: Task 3~6의 함수 전부, `load_config`
 - Produces:
   - `resolve_gains(pool: dict[str, dict], baseline: dict[str, int] | None, interval_days: int | None, window: Window, client: GitHubClient, cap: int, trend_gains: dict[str, int]) -> tuple[dict[str, int], dict]` (레포별 증가량, 메타: `history_lookups`, `cap_hit`, `unresolved`, `skipped_404`)
-  - `classify_hint(paths: list[str], topics: list[str]) -> str | None` (`"skill" | "plugin" | "mcp-server" | None`)
+  - `structure_signals(paths: list[str], topics: list[str]) -> dict` (`skill_md_files`, `claude_plugin`, `mcp_server_topic`. 분류는 하지 않는다)
   - `is_inflation_suspect(gain: int, forks: int, open_issues: int, cfg: InflationConfig) -> bool`
   - `relevant_trend_entries(entries, pattern) -> list[TrendEntry]` (이름이나 설명이 `relevance_pattern`에 맞는 항목만)
-  - `build_candidates(pool, gains, reported, client, limit, inflation) -> list[dict]` (상위 `candidates_for_agent`개, 각 항목 키: `full_name, url, description, topics, stars, gain_7d, forks, open_issues, pushed_at, created_at, license, homepage, category_hint, inflation_suspect`)
+  - `build_candidates(pool, gains, reported, client, limit, inflation) -> list[dict]` (상위 `candidates_for_agent`개, 각 항목 키: `full_name, url, description, topics, stars, gain_7d, forks, open_issues, pushed_at, created_at, license, homepage, structure, inflation_suspect`)
   - CLI: `python -m scout.collect --config config.yml --data-dir _data --run-date YYYY-MM-DD --mode {dry-run,bootstrap,full}`
     - 모든 모드: 풀 수집 후 `_data/data/snapshots/<run-date>.json` 기록 (`{"date", "repos": {full_name: {"stars", "created_at"}}}`).
     - `bootstrap`: 스냅샷만 쓰고 종료.
@@ -255,7 +255,7 @@ inflation:
   - `test_resolve_caps_history_lookups_and_falls_back_to_trendshift`: cap=1, 기준 없는 레포 3개 → 스타 많은 1개만 조회, 1개는 trend 값, 1개 제외, `meta["cap_hit"] is True`.
   - `test_resolve_skips_404_repo`: 스타 히스토리 404 → 결과에 없음, `meta["skipped_404"] == ["gone/repo"]`. (Review Focus 1)
   - `test_build_excludes_reported_and_ranks_by_gain`: `reported`에 있는 레포 제외, 증가량 내림차순, 최대 50개.
-  - `test_classify_hint`: `["skills/x/SKILL.md"]` → `"skill"`, `[".claude-plugin/plugin.json"]` → `"plugin"`, 토픽 `mcp-server` → `"mcp-server"`, 그 외 None.
+  - `test_structure_signals_report_facts_only`: `SKILL.md` 수, `.claude-plugin/` 유무, `mcp-server` 토픽 유무를 센다.
   - `test_inflation_suspect`: `(5000, 10, 0)` → True, `(5000, 400, 30)` → False, `(500, 0, 0)` → False.
   - `test_trendshift_entries_filtered_by_relevance_pattern`: 설명에 키워드 없는 Trendshift 항목은 풀에 들어오지 않는다.
 - [x] **Step 2: 실패하는 테스트 작성** (`test_collect.py`, 클라이언트·Trendshift를 가짜로 주입)
@@ -264,7 +264,7 @@ inflation:
   - `test_empty_week_writes_empty_lists`: 풀이 비고 릴리스 0건 → `tools == []`, `claude_code_releases == []`, 예외 없음. (Review Focus 5)
   - `test_releases_filtered_to_window`: `published_at`이 기간 밖인 릴리스 제외.
 - [x] **Step 3: 실패 확인** — Run: `pytest tests/test_candidates.py tests/test_collect.py -v` / Expected: FAIL
-- [x] **Step 4: 구현** — 보강은 검색 item 필드를 쓰고, Trendshift에서만 온 레포는 `client.repo()`로 채운다. 분류 힌트는 최종 후보에 대해서만 `tree_paths`를 호출한다.
+- [x] **Step 4: 구현** — 보강은 검색 item 필드를 쓰고, Trendshift에서만 온 레포는 `client.repo()`로 채운다. 구조 신호는 최종 후보에 대해서만 `tree_paths`를 호출한다.
 - [x] **Step 5: 통과 확인** — Run: `pytest -v` / Expected: 전체 통과
 - [x] **Step 6: 로컬 실측** — Run: `GITHUB_TOKEN=... python -m scout.collect --config config.yml --data-dir /tmp/scout-data --run-date 2026-11-09 --mode dry-run` / Expected: 후보 50개 이하, `meta`에 호출 수와 `incomplete_searches` 기록, core 호출 1,000회 미만. 풀 크기와 호출 수를 PR 본문에 적는다.
 - [x] **Step 7: 커밋** — `git commit -m "feat(collect): 후보 조립과 수집 CLI 추가"`
@@ -359,7 +359,7 @@ inflation:
 
 - [ ] **Step 1: `prompts/weekly-report.md` 작성** — 담을 지시:
   - 입력 파일 경로(`_data/data/candidates.json`, `profile.md`, `prompts/report-template.md`)와 리포트 언어(`config.yml`의 `report.language`)를 읽는다.
-  - 섹션 1: `tools` 후보 중 범위(스킬, 플러그인, MCP 서버, 개발 도구)에 맞는 최대 5개. `category_hint`가 있으면 그 분류를 바꾸지 않는다. `inflation_suspect`가 true면 "부풀리기 의심"을 표시한다. 항목 형식은 설계 4장. 설치 명령어는 레포 README에서 확인한 것만 쓰고, 확인 못 하면 "README 참고"라고 쓴다.
+  - 섹션 1: `tools` 후보 중 범위(스킬, 플러그인, MCP 서버, 개발 도구)에 맞는 최대 5개. 분류는 README를 읽고 정한다. `structure`는 참고만 한다. `SKILL.md`가 많아도 자체 개발용일 수 있다. `inflation_suspect`가 true면 "부풀리기 의심"을 표시한다. 항목 형식은 설계 4장. 설치 명령어는 레포 README에서 확인한 것만 쓰고, 확인 못 하면 "README 참고"라고 쓴다.
   - 섹션 2: `claude_code_releases`에서 새 기능과 사용 방식 변화만. 없으면 "이번 주 주요 변경 없음".
   - 별첨: 섹션 1 범위 밖이지만 흐름으로 알아 둘 만한 0~3개, 한두 줄, 깊이 조사하지 않는다.
   - 후보 목록에 없는 레포를 쓰지 않는다. 마커를 지운다거나 바꾸지 않는다.
