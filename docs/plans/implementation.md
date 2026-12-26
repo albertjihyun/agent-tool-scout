@@ -328,14 +328,15 @@ inflation:
   - `issue_title(fmt: str, run_date: date, failed: bool, failed_prefix: str) -> str` (`week_of_month = (run_date.day - 1) // 7 + 1`)
   - `render_fallback(candidates: dict, language: str) -> str` (후보 목록과 릴리스 제목만, 섹션 마커 포함. 문구는 `ko`, `en` 두 벌을 코드 안 사전에 두고 그 외 언어는 `en`)
   - `status_footer(meta: dict, language: str) -> str` (후보 수, Trendshift 정상 여부, 스타 히스토리 조회 수, 상한 도달 여부)
-  - `update_reported(reported: dict, tools: list[str], appendix: list[str], week: str) -> dict` (같은 레포·같은 주는 한 번만)
+  - `update_reported(reported: dict, tools: list[str], appendix: list[str], week: str) -> dict` (형식 `{full_name: {"week", "section"}}`. 같은 주에 다시 발행하면 그 주의 기록을 새 리포트 내용으로 바꾼다)
   - CLI: `python -m scout.publish --config config.yml --data-dir _data --run-date YYYY-MM-DD --mode {dry-run,full} --draft reports/draft.md --repo owner/name`
     - 초안 검증 성공 → 정리된 본문 + 푸터, 실패 또는 초안 없음 → `render_fallback` + 푸터, 제목에 실패 접두어.
     - 결과를 `_data/reports/<iso_week_label>.md`에 덮어쓰기.
-    - 분석 성공일 때만 `_data/data/reported.json` 갱신.
+    - 분석 성공일 때만 `_data/data/reported.json` 갱신. 검증에 실패한 초안은 `_data/reports/<iso_week_label>.draft.md`로 남긴다.
+    - 수집 단계(Task 7)는 이번 주에 기록된 소개 이력은 제외하지 않는다. 같은 주에 다시 돌려도 같은 후보가 나오게 하기 위해서다.
     - `full`이면 라벨 확인 후 이슈 생성. `mention_owner`가 true면 본문 끝에 `cc @{owner_login}`. `dry-run`이면 이슈 생성 안 함.
 
-- [ ] **Step 1: 실패하는 테스트 작성**
+- [x] **Step 1: 실패하는 테스트 작성**
   - `test_issue_title_korean_format`: `2026-11-09` → `"[주간 리포트] 2026년 11월 2주차"`, 실패면 `"[분석 실패] [주간 리포트] 2026년 11월 2주차"`.
   - `test_fallback_used_when_draft_missing`: 초안 없음 → 이슈 본문에 후보 이름들, `reported.json` 변화 없음.
   - `test_valid_draft_updates_reported_once_per_week`: 같은 run-date로 두 번 실행해도 `reported.json`의 해당 레포 항목은 1개. (Review Focus 2)
@@ -343,10 +344,10 @@ inflation:
   - `test_issue_mentions_owner`: `mention_owner`가 true면 분석 성공·실패 리포트 모두 이슈 본문에 `@{owner_login}`이 있다. 멘션이 없으면 메일이 오지 않는다(`docs/research/risk-checks.md`).
   - `test_dry_run_does_not_create_issue`: 가짜 클라이언트 `create_issue` 호출 0회.
   - `test_empty_week_still_publishes`: 후보 0개·릴리스 0건 + 초안 없음 → 이슈 1개, 본문에 "해당 없음" 문구. (Review Focus 5)
-- [ ] **Step 2: 실패 확인** — Run: `pytest tests/test_publish.py -v` / Expected: FAIL
-- [ ] **Step 3: 구현**
-- [ ] **Step 4: 통과 확인** — Run: `pytest -v` / Expected: 전체 통과
-- [ ] **Step 5: 커밋** — `git commit -m "feat(publish): 리포트 검증·저장·이슈 생성 CLI 추가"`
+- [x] **Step 2: 실패 확인** — Run: `pytest tests/test_publish.py -v` / Expected: FAIL
+- [x] **Step 3: 구현**
+- [x] **Step 4: 통과 확인** — Run: `pytest -v` / Expected: 전체 통과
+- [x] **Step 5: 커밋** — `git commit -m "feat(publish): 리포트 검증·저장·이슈 생성 CLI 추가"`
 
 ### Task 11: 분석 단계와 워크플로우 연결
 

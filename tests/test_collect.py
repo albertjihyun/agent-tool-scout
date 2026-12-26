@@ -136,3 +136,23 @@ def test_fails_when_releases_may_be_truncated(tmp_path):
 
     with pytest.raises(RuntimeError, match="릴리스"):
         run(CONFIG, tmp_path, RUN_DATE, "full", FakeClient(releases=releases), trend())
+
+
+def test_rerun_in_same_week_does_not_exclude_this_weeks_picks(tmp_path):
+    """같은 주에 다시 돌리면 이번 주에 고른 레포도 다시 후보가 되어야 같은 리포트가 나온다."""
+    write_snapshot(tmp_path, date(2026, 11, 2), {"a/b": {"stars": 1000}, "c/d": {"stars": 1000}})
+    (tmp_path / "data" / "reported.json").write_text(
+        json.dumps(
+            {
+                "a/b": {"week": "2026-W45", "section": "tools"},
+                "c/d": {"week": "2026-W44", "section": "tools"},
+            }
+        ),
+        encoding="utf-8",
+    )
+    client = FakeClient(search_items=[repo_item("a/b", stars=1500), repo_item("c/d", stars=1500)])
+
+    run(CONFIG, tmp_path, RUN_DATE, "full", client, trend())
+
+    names = [t["full_name"] for t in read(tmp_path / "data" / "candidates.json")["tools"]]
+    assert names == ["a/b"]

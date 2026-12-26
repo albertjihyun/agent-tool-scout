@@ -53,3 +53,16 @@ class FakeClient:
     def releases(self, full_name, per_page=30):
         self.calls["core"] += 1
         return self.release_list[:per_page]
+
+
+class FakePublishClient:
+    def __init__(self):
+        self.issues = []
+        self.labels = []
+
+    def ensure_label(self, repo, name):
+        self.labels.append((repo, name))
+
+    def create_issue(self, repo, title, body, labels):
+        self.issues.append({"repo": repo, "title": title, "body": body, "labels": labels})
+        return {"number": len(self.issues), "html_url": f"https://github.com/{repo}/issues/1"}
