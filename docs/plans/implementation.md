@@ -352,28 +352,29 @@ inflation:
 ### Task 11: 분석 단계와 워크플로우 연결
 
 **Files:**
-- Create: `prompts/weekly-report.md`, `.claude/settings.json`
+- Create: `prompts/weekly-report.md`
+- Modify: `profile.md` (작업 환경 추가)
 - Modify: `.github/workflows/weekly.yml` (Task 8)
 
 **Interfaces:**
 - Consumes: `_data/data/candidates.json` (Task 7), `prompts/report-template.md` 마커 (Task 9), publish CLI (Task 10)
 
-- [ ] **Step 1: `prompts/weekly-report.md` 작성** — 담을 지시:
+- [x] **Step 1: `prompts/weekly-report.md` 작성** — 담을 지시:
   - 입력 파일 경로(`_data/data/candidates.json`, `profile.md`, `prompts/report-template.md`)와 리포트 언어(`config.yml`의 `report.language`)를 읽는다.
   - 섹션 1: `tools` 후보 중 범위(스킬, 플러그인, MCP 서버, 개발 도구)에 맞는 최대 5개. 분류는 README를 읽고 정한다. `structure`는 참고만 한다. `SKILL.md`가 많아도 자체 개발용일 수 있다. `inflation_suspect`가 true면 "부풀리기 의심"을 표시한다. 항목 형식은 설계 4장. 설치 명령어는 레포 README에서 확인한 것만 쓰고, 확인 못 하면 "README 참고"라고 쓴다.
   - 섹션 2: `claude_code_releases`에서 새 기능과 사용 방식 변화만. 없으면 "이번 주 주요 변경 없음".
   - 별첨: 섹션 1 범위 밖이지만 흐름으로 알아 둘 만한 0~3개, 한두 줄, 깊이 조사하지 않는다.
   - 후보 목록에 없는 레포를 쓰지 않는다. 마커를 지운다거나 바꾸지 않는다.
   - 결과는 `reports/draft.md`에만 쓴다.
-- [ ] **Step 2: `.claude/settings.json` 작성** — `permissions.allow`: `Read`, `Write(reports/draft.md)`, `WebSearch`, `WebFetch`. `permissions.deny`: `Bash`, `Edit`.
-- [ ] **Step 3: `weekly.yml`에 analyze, publish 스텝 추가**
+- [x] **Step 2: 에이전트 권한 제한** — 변경: `.claude/settings.json`을 만들지 않았다. 로컬 Claude Code 세션에도 같은 deny가 걸리기 때문이다. 대신 워크플로우의 `claude_args`로 제한한다: `--permission-mode default --allowedTools "Edit(reports/draft.md),Write(reports/draft.md),WebSearch,WebFetch" --disallowedTools "Bash"`.
+- [x] **Step 3: `weekly.yml`에 analyze, publish 스텝 추가** — 변경: 한 job 안의 스텝 대신 collect(읽기 권한), analyze(읽기 권한, 자격 증명 미보관), publish(쓰기 권한) 세 job으로 나눠 쓰기 권한을 publish에만 준다. `continue-on-error` 대신 analyze job이 실패하게 두고 publish job이 `always()`로 대체 리포트를 낸다.
   - analyze: `skip_analysis`가 false이고 모드가 `bootstrap`이 아닐 때. `anthropics/claude-code-action@v1`, `claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}`, prompt는 `prompts/weekly-report.md` 내용, `github_token: ${{ github.token }}`, `claude_args: --max-turns 40 --model sonnet`, `continue-on-error: true`. 액션이 실패 이유를 숨기므로 `risk-check.yml`의 "실패 이유 표시" 단계를 같은 방식으로 둔다. 실행 후 소요 시간과 결과(`steps.analyze.outcome`)를 job summary에 기록.
   - publish: 모드가 `bootstrap`이 아닐 때 항상 실행(`if: always()` 포함). `GITHUB_TOKEN` 전달.
   - commit-data: `full`일 때 publish 이후 실행하도록 순서 조정, 커밋 메시지 `chore(data): <iso_week_label> 리포트와 스냅샷 저장`.
   - `dry-run`이면 `_data/reports/`와 `reports/draft.md`도 아티팩트에 포함.
-- [ ] **Step 4: PR 머지 후 skip-analysis dry-run** — Run: `gh workflow run weekly.yml -f mode=dry-run -f skip_analysis=true` / Expected: 아티팩트에 대체 리포트(`[분석 실패]` 제목 형식), 이슈 없음.
-- [ ] **Step 5: 분석 포함 dry-run** — Run: `gh workflow run weekly.yml -f mode=dry-run` / Expected: 아티팩트 리포트에 섹션 3개, 도구 5개 이하, 마커 유지. 실행 전후 주간 사용량을 사용자에게 확인받아 `docs/research/risk-checks.md`에 기록. 5%를 크게 넘으면 `--max-turns`와 후보 수를 줄이는 안을 사용자와 정한다.
-- [ ] **Step 6: 커밋** — `git commit -m "feat(analyze): 분석 프롬프트와 주간 워크플로우 연결 추가"`
+- [x] **Step 4: skip-analysis dry-run** (브랜치에서 실행, run 51941367619) — Run: `gh workflow run weekly.yml -f mode=dry-run -f skip_analysis=true` / Expected: 아티팩트에 대체 리포트(`[분석 실패]` 제목 형식), 이슈 없음.
+- [x] **Step 5: 분석 포함 dry-run** (브랜치에서 실행, run 51942372976. 주간 사용량 3% → 3%) — Run: `gh workflow run weekly.yml -f mode=dry-run` / Expected: 아티팩트 리포트에 섹션 3개, 도구 5개 이하, 마커 유지. 실행 전후 주간 사용량을 사용자에게 확인받아 `docs/research/risk-checks.md`에 기록. 5%를 크게 넘으면 `--max-turns`와 후보 수를 줄이는 안을 사용자와 정한다.
+- [x] **Step 6: 커밋** — `git commit -m "feat(analyze): 분석 프롬프트와 주간 워크플로우 연결 추가"`
 
 ### Task 12: 운영 문서와 첫 정식 실행
 

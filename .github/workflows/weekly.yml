@@ -12,6 +12,10 @@ on:
         type: choice
         options: [dry-run, bootstrap, full]
         default: dry-run
+      skip_analysis:
+        description: "분석 단계를 건너뛴다(구독 사용량 절약, 대체 리포트 시험용)"
+        type: boolean
+        default: false
 
 permissions: {}
 
@@ -19,26 +23,31 @@ concurrency:
   group: weekly
   cancel-in-progress: false
 
+env:
+  # 예약 실행은 항상 정식 실행이다.
+  MODE: ${{ github.event_name == 'schedule' && 'full' || inputs.mode }}
+
+# 권한을 job별로 나눈다. 분석 단계의 에이전트는 외부 README를 읽으므로 그 안의 지시에
+# 넘어갈 수 있다. 그래서 수집과 분석에는 읽기 권한만 주고, 쓰기는 발행 job만 한다.
 jobs:
   collect:
     name: 수집
     runs-on: ubuntu-latest
-    # 검색 한도가 분당 30회라 수집에 10분 넘게 걸리고, 한도에 걸리면 초기화까지 기다린다.
+    # 검색 한도가 분당 30회라 10분 넘게 걸리고, 한도에 걸리면 초기화까지 기다린다.
     timeout-minutes: 90
     permissions:
-      contents: write
-    env:
-      # 예약 실행은 항상 정식 실행이다.
-      MODE: ${{ github.event_name == 'schedule' && 'full' || inputs.mode }}
+      contents: read
+    outputs:
+      run_date: ${{ steps.info.outputs.run_date }}
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - name: data 브랜치 체크아웃
-        uses: actions/checkout@v7
+      - uses: actions/checkout@v7
         with:
           ref: data
           path: _data
+          persist-credentials: false
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
@@ -60,21 +69,144 @@ jobs:
         run: |
           jq -r '.meta | "후보 풀 \(.pool_size)개, 기준 스냅샷 \(.baseline_date // "없음"), Trendshift \(if .trendshift_ok then "정상" else "실패(\(.trendshift_failure))" end), 호출 \(.calls)"' \
             _data/data/candidates.json >> "$GITHUB_STEP_SUMMARY"
+      - name: 수집 결과 넘기기
+        uses: actions/upload-artifact@v7
+        with:
+          name: collected
+          path: |
+            _data/data/candidates.json
+            _data/data/snapshots/${{ steps.info.outputs.run_date }}.json
+          if-no-files-found: error
+          retention-days: 14
+
+  analyze:
+    name: 분석
+    needs: collect
+    # job 조건에서는 env를 쓸 수 없어 모드를 직접 계산한다. 예약 실행은 항상 분석한다.
+    if: github.event_name == 'schedule' || (inputs.mode != 'bootstrap' && !inputs.skip_analysis)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        with:
+          name: collected
+          path: _data/data
+      - run: mkdir -p reports
+      - name: Claude로 리포트 작성
+        id: claude
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          # GitHub App을 설치하지 않으므로 이 job의 읽기 전용 토큰을 넘긴다.
+          github_token: ${{ github.token }}
+          prompt: "prompts/weekly-report.md를 읽고 그 지시대로 reports/draft.md를 작성하라."
+          # 목록에 없는 도구는 자동 검토로도 허용되지 않게 권한 모드를 default로 둔다.
+          # 파일 쓰기는 reports/draft.md 하나만 허용한다.
+          claude_args: >-
+            --model sonnet
+            --max-turns 40
+            --permission-mode default
+            --allowedTools "Edit(reports/draft.md),Write(reports/draft.md),WebSearch,WebFetch"
+            --disallowedTools "Bash"
+      - name: 사용량 기록
+        if: always() && steps.claude.outcome != 'skipped'
+        env:
+          EXECUTION_FILE: ${{ runner.temp }}/claude-execution-output.json
+          OUTCOME: ${{ steps.claude.outcome }}
+        run: |
+          {
+            echo "분석 결과: $OUTCOME"
+            jq -r '.[] | select(.type == "result") | "턴 수: \(.num_turns), 소요 시간: \(.duration_ms / 1000 | floor)초, 권한 거부: \(.permission_denials_count // 0)회"' "$EXECUTION_FILE"
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: 실패 이유 표시
+        if: failure() && steps.claude.outcome == 'failure'
+        env:
+          EXECUTION_FILE: ${{ runner.temp }}/claude-execution-output.json
+        run: |
+          # 전체 출력은 공개 로그에 남기지 않고 마지막 결과 문구만, 긴 문자열은 가려서 보여 준다.
+          jq -r '.[] | select(.type == "result") | (.result // (.errors // [] | tostring))' "$EXECUTION_FILE" \
+            | sed -E 's/[A-Za-z0-9_+=-]{24,}/<가림>/g' | head -c 600 | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: 초안 넘기기
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: draft
+          path: reports/draft.md
+          if-no-files-found: warn
+          retention-days: 14
+
+  publish:
+    name: 발행
+    needs: [collect, analyze]
+    # 분석이 실패하거나 건너뛰어도 대체 리포트를 발행하고 스냅샷을 저장한다.
+    if: always() && needs.collect.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          ref: data
+          path: _data
+      - uses: actions/download-artifact@v7
+        with:
+          name: collected
+          path: _data/data
+      - name: 초안 받기
+        if: needs.analyze.result == 'success'
+        uses: actions/download-artifact@v7
+        with:
+          name: draft
+          path: reports
+        continue-on-error: true
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: pip install .
+      - name: 발행
+        if: env.MODE != 'bootstrap'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RUN_DATE: ${{ needs.collect.outputs.run_date }}
+        run: |
+          python -m scout.publish --config config.yml --data-dir _data --run-date "$RUN_DATE" \
+            --mode "$MODE" --draft reports/draft.md --repo "$GITHUB_REPOSITORY" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: data 브랜치에 기록
         if: env.MODE == 'bootstrap' || env.MODE == 'full'
         working-directory: _data
         env:
-          RUN_DATE: ${{ steps.info.outputs.run_date }}
+          RUN_DATE: ${{ needs.collect.outputs.run_date }}
         run: |
+          if [ "$MODE" = bootstrap ]; then
+            message="chore(data): $RUN_DATE 스냅샷 저장"
+          else
+            message="chore(data): $(jq -r .window.week data/candidates.json) 리포트와 스냅샷 저장"
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data
-          git commit -m "chore(data): $RUN_DATE 스냅샷 저장"
+          git add data reports
+          git commit -m "$message"
           git push origin HEAD:data
       - name: 시험 실행 결과 보관
         if: env.MODE == 'dry-run'
         uses: actions/upload-artifact@v7
         with:
-          name: dry-run-data
-          path: _data/data/
+          name: dry-run-result
+          path: |
+            _data/data/candidates.json
+            _data/reports/
+            reports/draft.md
+          if-no-files-found: warn
           retention-days: 14
