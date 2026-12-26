@@ -287,9 +287,9 @@ inflation:
   - 스텝: main 체크아웃 → `data` 브랜치를 `_data`에 체크아웃 → Python 설치 → `pip install .` → `run-date`는 실행 시점 UTC 날짜 → `python -m scout.collect ...`.
   - `commit-data` 스텝: 모드가 `bootstrap` 또는 `full`일 때만 `_data`에서 `github-actions[bot]`으로 커밋 `chore(data): <run-date> 스냅샷 저장` 후 push.
   - `dry-run`이면 `_data/data/`를 아티팩트로 업로드.
-- [ ] **Step 4: PR 머지 후 dry-run 확인** — Run: `gh workflow run weekly.yml -f mode=dry-run` / Expected: 성공, 아티팩트에 `candidates.json`과 스냅샷, `data` 브랜치 변화 없음.
-- [ ] **Step 5: 부트스트랩 실행** — Run: `gh workflow run weekly.yml -f mode=bootstrap` / Expected: `data` 브랜치에 `data/snapshots/<오늘>.json` 커밋 1개. 이 날짜가 첫 정식 리포트(7일 ± 3일 뒤 월요일)의 기준이 된다.
-- [ ] **Step 6: 커밋** — `git commit -m "ci(workflow): 주간 수집 워크플로우와 data 브랜치 기록 추가"`
+- [x] **Step 4: PR 머지 후 dry-run 확인** — Run: `gh workflow run weekly.yml -f mode=dry-run` / Expected: 성공, 아티팩트에 `candidates.json`과 스냅샷, `data` 브랜치 변화 없음.
+- [x] **Step 5: 부트스트랩 실행** — Run: `gh workflow run weekly.yml -f mode=bootstrap` / Expected: `data` 브랜치에 `data/snapshots/<오늘>.json` 커밋 1개. 이 날짜가 첫 정식 리포트(7일 ± 3일 뒤 월요일)의 기준이 된다.
+- [x] **Step 6: 커밋** — `git commit -m "ci(workflow): 주간 수집 워크플로우와 data 브랜치 기록 추가"`
 
 ### Task 9: 리포트 마커와 검증
 
@@ -301,20 +301,20 @@ inflation:
 - Produces:
   - 마커 상수: `SECTION_TOOLS = "<!-- section:tools -->"`, `SECTION_CLAUDE = "<!-- section:claude-code -->"`, `SECTION_APPENDIX = "<!-- section:appendix -->"`, 항목 마커 `<!-- repo:{full_name} -->`.
   - `@dataclass class ParsedReport: text: str; tools: list[str]; appendix: list[str]; problems: list[str]`
-  - `parse_report(text: str, allowed: set[str], max_tools: int, max_appendix: int) -> ParsedReport | None` (섹션 마커 하나라도 없으면 None)
+  - `parse_report(text: str, allowed: set[str], max_tools: int, max_appendix: int) -> ParsedReport | None` (섹션 마커가 하나라도 없거나, 반복되거나, 순서가 다르면 None)
 
-규칙: 항목은 다음 항목 마커나 다음 섹션 마커 직전까지의 블록이다. `allowed`에 없는 레포 블록은 삭제, 섹션 1이 `max_tools`를 넘으면 뒤쪽 블록 삭제, 별첨에서 섹션 1과 겹치는 레포 블록 삭제, 별첨이 `max_appendix`를 넘으면 뒤쪽 삭제. 삭제할 때마다 `problems`에 사유를 남긴다.
+규칙: 항목은 다음 항목 마커나 다음 섹션 마커 직전까지의 블록이다. `allowed`에 없는 레포 블록은 삭제, 섹션 1이 `max_tools`를 넘으면 뒤쪽 블록 삭제, 별첨에서 섹션 1과 겹치는 레포 블록 삭제, 별첨이 `max_appendix`를 넘으면 뒤쪽 삭제, 같은 섹션에서 반복된 레포는 뒤쪽 삭제. 레포 이름은 대소문자를 구분하지 않고 후보의 표기로 맞춘다. 삭제할 때마다 `problems`에 사유를 남긴다.
 
-- [ ] **Step 1: 실패하는 테스트 작성**
+- [x] **Step 1: 실패하는 테스트 작성**
   - `test_parse_valid_report`: 섹션 3개, 도구 2개, 별첨 1개 → `tools`, `appendix` 순서 그대로.
   - `test_missing_section_returns_none`
   - `test_drops_repo_not_in_candidates`: 후보에 없는 `fake/repo` 블록이 `text`에서 사라지고 `problems`에 기록. (Review Focus 4)
   - `test_truncates_tools_over_max`: 도구 6개 → 5개.
   - `test_removes_appendix_duplicate_of_tools`
-- [ ] **Step 2: 실패 확인** — Run: `pytest tests/test_report.py -v` / Expected: FAIL
-- [ ] **Step 3: `scout/report.py` 구현, `prompts/report-template.md` 작성** — 템플릿은 설계 4장의 항목 형식과 위 마커를 그대로 쓴 마크다운 골격. 섹션 제목 문구는 에이전트가 리포트 언어로 쓰고, 마커는 그대로 둔다고 템플릿 안에 주석으로 적는다.
-- [ ] **Step 4: 통과 확인** — Expected: 5 passed
-- [ ] **Step 5: 커밋** — `git commit -m "feat(publish): 리포트 마커 파싱과 검증 추가"`
+- [x] **Step 2: 실패 확인** — Run: `pytest tests/test_report.py -v` / Expected: FAIL
+- [x] **Step 3: `scout/report.py` 구현, `prompts/report-template.md` 작성** — 템플릿은 설계 4장의 항목 형식과 위 마커를 그대로 쓴 마크다운 골격. 섹션 제목 문구는 에이전트가 리포트 언어로 쓰고, 마커는 그대로 둔다고 템플릿 안에 주석으로 적는다.
+- [x] **Step 4: 통과 확인** — Expected: 13 passed
+- [x] **Step 5: 커밋** — `git commit -m "feat(publish): 리포트 마커 파싱과 검증 추가"`
 
 ### Task 10: 발행 CLI
 
