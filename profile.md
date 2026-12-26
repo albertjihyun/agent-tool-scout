@@ -8,6 +8,10 @@
 - AI와 업무 자동화에 관심이 있음
 - 전 세계 최신 기술 흐름을 따라가고 싶음
 
+## 작업 환경
+
+- Windows 11 (PowerShell, Git Bash)
+
 ## 사용 중인 도구
 
 - Claude Code
