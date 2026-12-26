@@ -2,7 +2,7 @@
 
 매주 월요일 아침, GitHub에서 새로 주목받은 AI 에이전트 도구를 골라 내 작업에 맞춰 정리한 리포트를 보내 주는 파이프라인입니다.
 
-현재 상태: 설계 단계. 상세 설계는 [docs/design.md](docs/design.md)에 있습니다.
+현재 상태: 운영 중. 매주 월요일 09:17(한국 시간)에 실행됩니다. 상세 설계는 [docs/design.md](docs/design.md)에 있습니다.
 
 ## 문제
 
@@ -73,6 +73,63 @@ GitHub API는 "이번 주에 스타가 몇 개 늘었는가"를 레포 단위로
 - GitHub Trending 주간 페이지는 robots.txt가 수집을 막고 있어 쓰지 않습니다. OSS Insight와 GH Archive는 2026년 3월 이후 GitHub 이벤트 데이터 수집이 사실상 끊겨 쓰지 않습니다.
 
 조사 과정과 수치는 [docs/research](docs/research/)에 남겨 두었습니다.
+
+## 운영과 직접 돌려 보기
+
+### 처음 설정
+
+1. 레포를 포크합니다. 포크할 때 "main 브랜치만 복사" 옵션을 끄거나, 아래 4번처럼 `data` 브랜치를 직접 만듭니다.
+2. 포크한 레포의 Settings에서 Issues를 켜고, Actions 탭에서 워크플로우 실행을 허용합니다. 포크는 둘 다 꺼진 상태로 시작합니다.
+3. 구독 토큰을 등록합니다. 자기 컴퓨터의 터미널에서 `claude setup-token`을 실행하고, 출력된 토큰을 레포 Settings > Secrets and variables > Actions에 `CLAUDE_CODE_OAUTH_TOKEN`이라는 이름으로 넣습니다. 토큰은 에디터나 채팅 창에 붙여 넣지 말고 이 화면에만 넣습니다.
+4. `data` 브랜치가 없다면 빈 고아 브랜치로 만듭니다.
+
+   ```
+   git switch --orphan data
+   mkdir -p data/snapshots reports
+   touch data/snapshots/.gitkeep reports/.gitkeep
+   echo "{}" > data/reported.json
+   git add -A
+   git commit -m "chore(data): data 브랜치 생성"
+   git push origin data
+   git switch main
+   ```
+
+5. `config.yml`의 `owner_login`을 자기 GitHub 아이디로, `profile.md`를 자기 관심사와 작업 환경으로 고칩니다. 검색 키워드, 토픽, 스타 하한, 후보 수, 리포트 언어(`ko` 또는 `en`), 이슈 제목 형식도 `config.yml`에 있습니다.
+6. 실행 시각은 `.github/workflows/weekly.yml`의 `cron`에서 바꿉니다. UTC 기준입니다. 한국 시간 오전 9시 이전으로 잡으면 UTC로는 일요일이 되어 집계 기간과 이슈 제목 날짜가 하루 어긋납니다.
+7. 첫 정식 실행 일주일쯤 전에 `bootstrap` 모드로 한 번 실행해 기준 스냅샷을 남겨 둡니다. 건너뛰어도 동작하지만, 첫 주에는 스타 증가량을 히스토리 API로만 구해서 일부 레포가 빠질 수 있습니다.
+
+### 실행 모드
+
+Actions 탭에서 "주간 리포트"를 골라 수동으로 실행할 수 있습니다. 예약 실행은 항상 `full`입니다.
+
+| 모드 | 하는 일 |
+|---|---|
+| `dry-run` | 수집, 분석, 검증까지 하고 결과를 아티팩트로만 남깁니다. 이슈를 만들지 않고 `data` 브랜치도 바꾸지 않습니다. |
+| `bootstrap` | 스타 스냅샷만 `data` 브랜치에 저장합니다. 분석과 이슈는 없습니다. |
+| `full` | 이슈를 만들고 리포트 사본, 스냅샷, 소개 이력을 `data` 브랜치에 커밋합니다. |
+
+`skip_analysis`를 켜면 분석 단계를 건너뛰고 후보 목록만 담은 대체 리포트를 냅니다. 구독 사용량 없이 나머지 단계를 시험할 때 씁니다.
+
+한 번 실행에 수집 8분 안팎, 분석 1~2분이 걸립니다. 분석은 Claude Pro 주간 한도의 1% 미만을 씁니다(2026-12 측정).
+
+### data 브랜치
+
+봇의 기록만 쌓이는 브랜치입니다. main과 이력을 공유하지 않으며 서로 머지하지 않습니다. GitHub가 "Compare & pull request"를 띄워도 누르지 않습니다.
+
+```
+data/snapshots/YYYY-MM-DD.json   그 주에 본 레포들의 스타 수
+data/reported.json               이미 소개한 레포 목록. 같은 레포를 다시 소개하지 않는 근거
+reports/YYYY-Www.md              발행한 리포트 사본
+```
+
+이 브랜치를 지우거나 강제로 덮어쓰면 다음 주 증가량 계산과 중복 제외가 끊깁니다. 브랜치 보호 규칙으로 삭제와 강제 push를 막아 두는 것을 권합니다.
+
+### 문제가 생겼을 때
+
+- **제목이 `[분석 실패]`로 시작하는 이슈가 왔을 때**: 분석 단계가 실패해 후보 목록만 보낸 것입니다. 해당 실행의 analyze job에서 "실패 이유 표시" 단계를 봅니다. `Invalid bearer token`이면 토큰이 만료됐거나 잘못 등록된 것입니다.
+- **토큰 갱신**: `claude setup-token`으로 만든 토큰은 1년 뒤 만료됩니다. 같은 명령으로 새로 발급해 `CLAUDE_CODE_OAUTH_TOKEN`을 덮어씁니다. 만료일을 달력에 적어 두면 좋습니다.
+- **이슈도 메일도 오지 않을 때**: Actions 탭에서 실행이 실패했는지 봅니다. 수집 단계가 실패하면 이슈가 만들어지지 않고 GitHub의 "Run failed" 메일만 옵니다. 공개 레포에 60일 동안 활동이 없으면 GitHub가 예약 실행을 멈추므로, 그때는 Actions 탭에서 다시 켭니다.
+- **Trendshift를 읽지 못했을 때**: 리포트 끝의 상태 표시에 이유가 나옵니다. GitHub 검색만으로 계속 동작합니다.
 
 ## 한계
 

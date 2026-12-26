@@ -381,7 +381,7 @@ inflation:
 **Files:**
 - Modify: `README.md`
 
-- [ ] **Step 1: README에 "직접 돌려 보기" 섹션 추가** — `claude setup-token`과 secret 등록, 토큰 1년 만료와 갱신 방법, `config.yml`과 `profile.md` 수정, cron 시각 위치(`.github/workflows/weekly.yml`), 실행 모드 세 가지, `data` 브랜치 설명. README 상단 "현재 상태"를 "운영 중"으로 바꾼다.
-- [ ] **Step 2: 커밋, PR** — `git commit -m "docs: 운영 방법과 실행 모드 안내 추가"`
+- [x] **Step 1: README에 "직접 돌려 보기" 섹션 추가** — `claude setup-token`과 secret 등록, 토큰 1년 만료와 갱신 방법, `config.yml`과 `profile.md` 수정, cron 시각 위치(`.github/workflows/weekly.yml`), 실행 모드 세 가지, `data` 브랜치 설명. README 상단 "현재 상태"를 "운영 중"으로 바꾼다.
+- [x] **Step 2: 커밋, PR** — `git commit -m "docs: 운영 방법과 실행 모드 안내 추가"`
 - [ ] **Step 3: 첫 정식 실행 확인** — 부트스트랩(Task 8 Step 5) 후 첫 월요일 cron 실행을 기다리거나, 사용자 승인 후 `gh workflow run weekly.yml -f mode=full`. Expected: 이슈 1개와 메일 도착, `data` 브랜치에 리포트 사본·스냅샷·`reported.json` 커밋.
 - [ ] **Step 4: 다음 주 확인** — 두 번째 정식 실행에서 첫 주에 소개한 레포가 다시 나오지 않는지, 증가량이 스냅샷 비교로 계산됐는지(`meta.history_lookups`가 첫 주보다 작은지) 확인하고 결과를 사용자에게 보고.
