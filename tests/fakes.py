@@ -1,0 +1,55 @@
+"""테스트용 가짜 GitHub 클라이언트."""
+
+from collections import Counter
+
+
+def repo_item(name, stars=1000, created_at="2025-01-01T00:00:00Z", **fields):
+    """검색 API가 돌려주는 레포 항목과 같은 모양."""
+    return {
+        "full_name": name,
+        "html_url": f"https://github.com/{name}",
+        "description": f"{name} 설명",
+        "topics": [],
+        "stargazers_count": stars,
+        "forks_count": 100,
+        "open_issues_count": 10,
+        "pushed_at": "2026-11-08T00:00:00Z",
+        "created_at": created_at,
+        "license": {"spdx_id": "MIT"},
+        "homepage": "",
+        "default_branch": "main",
+    } | fields
+
+
+class FakeClient:
+    def __init__(self, search_items=(), histories=None, repos=None, trees=None, releases=()):
+        self.search_items = list(search_items)
+        self.histories = histories or {}
+        self.repos = repos or {}
+        self.trees = trees or {}
+        self.release_list = list(releases)
+        self.history_requests = []
+        self.calls = Counter()
+        self.incomplete_searches = 0
+
+    def search_repos(self, query):
+        self.calls["search"] += 1
+        found = list(self.search_items)
+        return found, len(found)
+
+    def star_history(self, full_name):
+        self.calls["core"] += 1
+        self.history_requests.append(full_name)
+        return self.histories.get(full_name)
+
+    def repo(self, full_name):
+        self.calls["core"] += 1
+        return self.repos.get(full_name)
+
+    def tree_paths(self, full_name, ref):
+        self.calls["core"] += 1
+        return self.trees.get(full_name)
+
+    def releases(self, full_name, per_page=30):
+        self.calls["core"] += 1
+        return self.release_list[:per_page]
