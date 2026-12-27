@@ -5,6 +5,7 @@ from datetime import date
 
 from scout.config import InflationConfig
 from scout.github import GitHubClient
+from scout.safety import auto_run_signals, check_repo
 from scout.stars import gain_from_history, gain_from_snapshots
 from scout.trendshift import TrendEntry
 from scout.window import Window
@@ -94,18 +95,39 @@ def build_candidates(
     client: GitHubClient,
     limit: int,
     inflation: InflationConfig,
-) -> list[dict]:
-    """이미 소개한 레포를 빼고 증가량 상위 limit개를 보강해서 돌려준다."""
+) -> tuple[list[dict], list[dict]]:
+    """이미 소개한 레포를 빼고 증가량 순으로 위험 검사를 통과한 limit개를 보강해서 돌려준다.
+
+    위험 신호에 걸린 레포는 두 번째 값으로 따로 돌려준다. 검사는 limit의 두 배까지만 한다.
+    """
     ranked = sorted(
         (name for name in gains if name not in reported),
         key=lambda name: (-gains[name], name),
-    )[:limit]
+    )[: limit * 2]
 
-    candidates = []
+    candidates: list[dict] = []
+    excluded: list[dict] = []
     for name in ranked:
+        if len(candidates) >= limit:
+            break
         item = pool[name]
+        paths = client.tree_paths(name, item["default_branch"])
+        if paths is None:
+            found = {"check": "no_tree", "detail": "파일 목록을 받지 못해 검사할 수 없음"}
+        else:
+            found = check_repo(item, paths, client)
+        if found:
+            excluded.append(
+                {
+                    "full_name": name,
+                    **found,
+                    "stars": item["stargazers_count"],
+                    "gain_7d": gains[name],
+                }
+            )
+            continue
+
         topics = item.get("topics") or []
-        paths = client.tree_paths(name, item["default_branch"]) or []
         license_info = item.get("license") or {}
         candidates.append(
             {
@@ -122,9 +144,10 @@ def build_candidates(
                 "license": license_info.get("spdx_id"),
                 "homepage": item.get("homepage") or "",
                 "structure": structure_signals(paths, topics),
+                "auto_run": auto_run_signals(paths),
                 "inflation_suspect": is_inflation_suspect(
                     gains[name], item["forks_count"], item["open_issues_count"], inflation
                 ),
             }
         )
-    return candidates
+    return candidates, excluded

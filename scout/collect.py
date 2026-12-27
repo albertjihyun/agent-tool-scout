@@ -82,7 +82,7 @@ def run(
     # 같은 주에 다시 실행하면 이번 주에 고른 레포도 다시 후보가 되어야 같은 리포트가 나온다.
     week = window.iso_week_label()
     reported = {name: entry for name, entry in reported.items() if entry.get("week") != week}
-    tools = build_candidates(
+    tools, excluded = build_candidates(
         pool, gains, reported, client, cfg.limits.candidates_for_agent, cfg.inflation
     )
     releases = _releases_in_window(client, window)
@@ -97,6 +97,7 @@ def run(
             },
             "tools": tools,
             "claude_code_releases": releases,
+            "excluded": excluded,
             "meta": {
                 "run_date": str(run_date),
                 "mode": mode,
@@ -107,6 +108,7 @@ def run(
                 "trendshift_added": added,
                 "baseline_date": str(baseline_date) if baseline_date else None,
                 **gain_meta,
+                "excluded_count": len(excluded),
                 "calls": dict(client.calls),
                 "incomplete_searches": client.incomplete_searches,
             },

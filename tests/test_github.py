@@ -210,3 +210,26 @@ def test_ensure_label_creates_only_when_missing(mocked, client):
     mocked.replace("GET", f"{API}/repos/a/b/labels/weekly-report", json={})
     client.ensure_label("a/b", "weekly-report")
     assert created.call_count == 1
+
+
+RAW = "https://raw.githubusercontent.com"
+
+
+def test_raw_text_returns_utf8_without_token(mocked, client):
+    mocked.get(f"{RAW}/a/b/main/skills/x/SKILL.md", body="설명 텍스트".encode("utf-8"))
+
+    assert client.raw_text("a/b", "main", "skills/x/SKILL.md") == "설명 텍스트"
+    assert "Authorization" not in mocked.calls[0].request.headers
+    assert client.calls["raw"] == 1
+
+
+def test_raw_text_missing_file_is_none(mocked, client):
+    mocked.get(f"{RAW}/a/b/main/README.md", status=404)
+
+    assert client.raw_text("a/b", "main", "README.md") is None
+
+
+def test_raw_text_quotes_path(mocked, client):
+    mocked.get(f"{RAW}/a/b/main/docs/my%20file.md", body="ok")
+
+    assert client.raw_text("a/b", "main", "docs/my file.md") == "ok"

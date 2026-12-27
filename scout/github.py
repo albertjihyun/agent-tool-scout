@@ -9,6 +9,8 @@ from urllib.parse import quote
 import requests
 
 API_URL = "https://api.github.com"
+# 파일 원문. API 한도에 들어가지 않는다.
+RAW_URL = "https://raw.githubusercontent.com"
 API_VERSION = "2026-03-10"
 TIMEOUT_SECONDS = 30
 PER_PAGE = 100
@@ -82,6 +84,15 @@ class GitHubClient:
             raise
         return None if data is None else [entry["path"] for entry in data["tree"]]
 
+    def raw_text(self, full_name: str, ref: str, path: str) -> str | None:
+        """공개 레포 파일의 원문. 토큰을 보내지 않는다."""
+        url = f"{RAW_URL}/{full_name}/{quote(ref, safe='')}/{quote(path)}"
+        response = self._request("GET", url, bucket="raw", authorized=False)
+        if response.status_code in MISSING_STATUSES:
+            return None
+        response.encoding = "utf-8"
+        return response.text
+
     def releases(self, full_name: str, per_page: int = 30) -> list[dict]:
         response = self.get(f"/repos/{full_name}/releases", {"per_page": per_page})
         response.raise_for_status()
@@ -110,9 +121,22 @@ class GitHubClient:
         return None if response.status_code in MISSING_STATUSES else response.json()
 
     def _request(
-        self, method: str, path: str, headers: dict | None = None, **kwargs: Any
+        self,
+        method: str,
+        path: str,
+        headers: dict | None = None,
+        bucket: str | None = None,
+        authorized: bool = True,
+        **kwargs: Any,
     ) -> requests.Response:
-        bucket = "search" if path.startswith("/search/") else "core"
+        """path가 /로 시작하면 API 주소, 아니면 완전한 URL로 본다."""
+        url = API_URL + path if path.startswith("/") else path
+        bucket = bucket or ("search" if path.startswith("/search/") else "core")
+        base_headers = (
+            self._headers
+            if authorized
+            else {k: v for k, v in self._headers.items() if k != "Authorization"}
+        )
         # 쓰기 요청은 서버 오류에 재시도하지 않는다. 이미 처리됐다면 중복되기 때문이다.
         can_repeat = method == "GET"
 
@@ -123,8 +147,8 @@ class GitHubClient:
             try:
                 response = self._session.request(
                     method,
-                    API_URL + path,
-                    headers=self._headers | (headers or {}),
+                    url,
+                    headers=base_headers | (headers or {}),
                     timeout=TIMEOUT_SECONDS,
                     **kwargs,
                 )

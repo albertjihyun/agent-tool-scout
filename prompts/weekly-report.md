@@ -6,8 +6,9 @@
 
 1. `_data/data/candidates.json`: 이번 주 후보. 코드가 7일 스타 증가량 순으로 골라 둔 것이다.
    - `window`: 리포트 기간
-   - `tools`: 후보 레포 목록. 필드는 `full_name`, `url`, `description`, `topics`, `stars`, `gain_7d`(7일 스타 증가량), `forks`, `open_issues`, `pushed_at`, `created_at`, `license`, `homepage`, `structure`, `inflation_suspect`
+   - `tools`: 후보 레포 목록. 필드는 `full_name`, `url`, `description`, `topics`, `stars`, `gain_7d`(7일 스타 증가량), `forks`, `open_issues`, `pushed_at`, `created_at`, `license`, `homepage`, `structure`, `auto_run`, `inflation_suspect`
    - `claude_code_releases`: 기간 안에 나온 Claude Code 릴리스 노트
+   - 포크, 실행 파일, 숨은 글자, 사칭 의심 같은 위험 신호에 걸린 레포는 코드가 이미 뺐다. 다만 검사를 통과했다고 안전하다는 뜻은 아니다.
 2. `profile.md`: 소유자의 관심사와 쓰는 도구. "활용 포인트"의 근거다.
 3. `prompts/report-template.md`: 리포트 형식. 이 골격을 그대로 따른다.
 4. `config.yml`의 `report.language`: 리포트 언어. `ko`면 한국어로 쓴다.
@@ -24,6 +25,7 @@
 - `inflation_suspect`가 true면 "왜 이번 주에 떴는지"에 스타 부풀리기가 의심된다고 밝힌다.
 - 항목마다 템플릿의 다섯 줄(무엇인지, 왜 떴는지, 활용 포인트, 설치 및 연결 방법, 더 볼 곳)을 쓴다. 한 항목은 3분 안에 읽히는 분량으로, 기술 세부사항보다 개념과 활용 위주로 쓴다.
 - 설치 명령어는 README나 공식 문서에서 확인한 것만 그대로 쓴다. 확인하지 못했으면 "README 참고"라고 쓴다. 명령어를 지어내지 않는다.
+- `auto_run`의 `plugin_hooks`나 `mcp_config`가 true면 "설치 및 연결 방법" 끝에 "설치하면 자동으로 실행되는 설정(hooks 또는 MCP 서버 설정)이 있으니, 설치 전에 그 파일을 열어 볼 것"이라고 덧붙인다.
 - 설치 방법은 `profile.md`의 작업 환경 기준으로 고른다. README에 그 환경용 방법이 따로 있으면 그것을 쓰고, 없으면 그 사실을 한 줄로 밝힌다.
 - 조사는 후보의 README와 공식 문서를 먼저 본다. 웹 검색은 필요할 때만 쓴다.
 

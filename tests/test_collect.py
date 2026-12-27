@@ -156,3 +156,19 @@ def test_rerun_in_same_week_does_not_exclude_this_weeks_picks(tmp_path):
 
     names = [t["full_name"] for t in read(tmp_path / "data" / "candidates.json")["tools"]]
     assert names == ["a/b"]
+
+
+def test_risky_repo_is_listed_as_excluded(tmp_path):
+    write_snapshot(tmp_path, date(2026, 11, 2), {"a/b": {"stars": 1000}, "f/k": {"stars": 1000}})
+    client = FakeClient(
+        search_items=[repo_item("a/b", stars=1700), repo_item("f/k", stars=2000, fork=True)]
+    )
+
+    run(CONFIG, tmp_path, RUN_DATE, "full", client, trend())
+
+    data = read(tmp_path / "data" / "candidates.json")
+    assert [t["full_name"] for t in data["tools"]] == ["a/b"]
+    assert data["excluded"] == [
+        {"full_name": "f/k", "check": "fork", "detail": "포크 레포", "stars": 2000, "gain_7d": 1000}
+    ]
+    assert data["meta"]["excluded_count"] == 1

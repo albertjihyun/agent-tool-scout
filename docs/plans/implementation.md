@@ -385,3 +385,18 @@ inflation:
 - [x] **Step 2: 커밋, PR** — `git commit -m "docs: 운영 방법과 실행 모드 안내 추가"`
 - [ ] **Step 3: 첫 정식 실행 확인** — 부트스트랩(Task 8 Step 5) 후 첫 월요일 cron 실행을 기다리거나, 사용자 승인 후 `gh workflow run weekly.yml -f mode=full`. Expected: 이슈 1개와 메일 도착, `data` 브랜치에 리포트 사본·스냅샷·`reported.json` 커밋.
 - [ ] **Step 4: 다음 주 확인** — 두 번째 정식 실행에서 첫 주에 소개한 레포가 다시 나오지 않는지, 증가량이 스냅샷 비교로 계산됐는지(`meta.history_lookups`가 첫 주보다 작은지) 확인하고 결과를 사용자에게 보고.
+
+### Task 13: 위험 신호 검사와 공급망 고정 (설계 6.4)
+
+**Files:**
+- Create: `scout/safety.py`, `tests/test_safety.py`, `.github/dependabot.yml`
+- Modify: `scout/github.py`(`raw_text`), `scout/candidates.py`(`build_candidates`가 `(후보, 제외)`를 돌려줌, `auto_run` 필드), `scout/collect.py`(`excluded`, `meta.excluded_count`), `scout/publish.py`(`data/excluded.json`, 상태 표시), `prompts/weekly-report.md`, 워크플로우 3개(액션 해시 고정), `pyproject.toml`(버전 고정)
+
+- [x] **Step 1: 검사 테스트 작성과 실패 확인** — 포크, 실행 파일, 숨은 글자, 사칭, 파일 목록 없음, 다음 순위로 채우기, 검사 상한, 제외 기록의 주 단위 교체, 상태 표시.
+- [x] **Step 2: 구현과 전체 통과** — `pytest` 121개 통과.
+- [x] **Step 3: 실제 후보로 확인** — 2026-12-26 후보 50개에 적용. 2개 제외, 약 5분 증가.
+- [ ] **Step 4: 머지 후 다음 정식 실행에서 `excluded.json`과 상태 표시 확인**
+
+### Task 14: 발행 검증 강화 (설계 6.4 다음 단계)
+
+- [ ] 리포트 속 위험한 설치 명령 표시, 소유자 계정 나이와 릴리스 첨부 파일 검사, 리포트 고정 안내 문구.
