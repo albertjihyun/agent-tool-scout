@@ -96,7 +96,7 @@ def test_build_excludes_reported_and_ranks_by_gain():
     pool = {f"o/r{i}": repo_item(f"o/r{i}") for i in range(60)}
     gains = {f"o/r{i}": i for i in range(60)}
 
-    tools = build_candidates(
+    tools, excluded = build_candidates(
         pool, gains, reported={"o/r59": {}}, client=FakeClient(), limit=50, inflation=INFLATION
     )
 
@@ -104,6 +104,36 @@ def test_build_excludes_reported_and_ranks_by_gain():
     assert len(names) == 50
     assert names[:2] == ["o/r58", "o/r57"]
     assert "o/r59" not in names
+    assert excluded == []
+
+
+def test_build_excludes_risky_repo_and_fills_from_next_rank():
+    pool = {f"o/r{i}": repo_item(f"o/r{i}") for i in range(5)}
+    pool["o/r4"]["fork"] = True
+    gains = {f"o/r{i}": i * 100 for i in range(5)}
+    client = FakeClient(trees={"o/r2": ["bin/GUP.exe"]})
+
+    tools, excluded = build_candidates(
+        pool, gains, reported={}, client=client, limit=2, inflation=INFLATION
+    )
+
+    assert [t["full_name"] for t in tools] == ["o/r3", "o/r1"]
+    assert excluded == [
+        {"full_name": "o/r4", "check": "fork", "detail": "포크 레포", "stars": 1000, "gain_7d": 400},
+        {"full_name": "o/r2", "check": "binary", "detail": "bin/GUP.exe", "stars": 1000, "gain_7d": 200},
+    ]
+
+
+def test_build_stops_checking_after_twice_the_limit():
+    pool = {f"o/r{i}": repo_item(f"o/r{i}", fork=True) for i in range(10)}
+    gains = {f"o/r{i}": i for i in range(10)}
+
+    tools, excluded = build_candidates(
+        pool, gains, reported={}, client=FakeClient(), limit=2, inflation=INFLATION
+    )
+
+    assert tools == []
+    assert len(excluded) == 4
 
 
 def test_build_fills_enrichment_fields_and_hints():
@@ -122,7 +152,7 @@ def test_build_fills_enrichment_fields_and_hints():
         trees={"a/skill": ["README.md", "skills/x/SKILL.md", "skills/y/SKILL.md"]}
     )
 
-    [tool] = build_candidates(
+    [tool], _ = build_candidates(
         pool, {"a/skill": 3000}, reported={}, client=client, limit=50, inflation=INFLATION
     )
 
@@ -140,23 +170,26 @@ def test_build_fills_enrichment_fields_and_hints():
         "license": None,
         "homepage": "",
         "structure": {"skill_md_files": 2, "claude_plugin": False, "mcp_server_topic": False},
+        "auto_run": {"plugin_hooks": False, "mcp_config": False},
         "inflation_suspect": True,
     }
 
 
-def test_build_survives_missing_tree():
-    """파일 목록을 못 받아도(삭제, 빈 레포) 후보에서 빼지 않는다."""
-    pool = {"a/b": repo_item("a/b", topics=["mcp-server"])}
+def test_build_excludes_repo_without_tree():
+    """파일 목록을 못 받으면(삭제, 빈 레포) 검사할 수 없으므로 뺀다."""
+    pool = {"a/b": repo_item("a/b")}
 
-    [tool] = build_candidates(
-        pool, {"a/b": 10}, reported={}, client=FakeClient(), limit=50, inflation=INFLATION
+    tools, excluded = build_candidates(
+        pool,
+        {"a/b": 10},
+        reported={},
+        client=FakeClient(trees={"a/b": None}),
+        limit=50,
+        inflation=INFLATION,
     )
 
-    assert tool["structure"] == {
-        "skill_md_files": 0,
-        "claude_plugin": False,
-        "mcp_server_topic": True,
-    }
+    assert tools == []
+    assert excluded[0]["check"] == "no_tree"
 
 
 def test_structure_signals_report_facts_only():

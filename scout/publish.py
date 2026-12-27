@@ -34,6 +34,7 @@ TEXT = {
         "history": "스타 히스토리 조회 {count:,}회",
         "cap": "조회 상한 도달, 일부 레포는 증가량을 구하지 못함",
         "removed": "발행 단계에서 정리한 항목",
+        "excluded": "위험 신호로 제외 {count:,}개",
     },
     "en": {
         "title": "Weekly AI Agent Tools Report",
@@ -54,6 +55,7 @@ TEXT = {
         "history": "{count:,} star history lookups",
         "cap": "lookup cap reached; growth unknown for some repositories",
         "removed": "Items removed at publish time",
+        "excluded": "{count:,} repositories excluded for risk signals",
     },
 }
 
@@ -119,6 +121,9 @@ def status_footer(meta: dict, language: str, problems: list[str] = ()) -> str:
     ]
     if meta.get("cap_hit"):
         items.append(t["cap"])
+    if meta.get("excluded_count"):
+        # 어떤 레포인지는 리포트에 쓰지 않는다. data 브랜치의 excluded.json에 남긴다.
+        items.append(t["excluded"].format(count=meta["excluded_count"]))
     lines = ["---", "", f"**{t['status']}**: " + " · ".join(items)]
     if problems:
         lines += ["", f"**{t['removed']}**:", *(f"- {p}" for p in problems)]
@@ -132,6 +137,12 @@ def update_reported(reported: dict, tools: list[str], appendix: list[str], week:
         for name in names:
             updated[name] = {"week": week, "section": section}
     return updated
+
+
+def update_excluded(excluded: list[dict], new: list[dict], week: str) -> list[dict]:
+    """같은 주에 다시 발행하면 그 주의 기록을 이번 결과로 바꾼다."""
+    kept = [entry for entry in excluded if entry.get("week") != week]
+    return kept + [{"week": week, **entry} for entry in new]
 
 
 def publish(
@@ -148,6 +159,18 @@ def publish(
     week = candidates["window"]["week"]
     reports = data_dir / "reports"
     reports.mkdir(parents=True, exist_ok=True)
+
+    excluded_path = data_dir / "data" / "excluded.json"
+    excluded = json.loads(excluded_path.read_text("utf-8")) if excluded_path.exists() else []
+    excluded_path.write_text(
+        json.dumps(
+            update_excluded(excluded, candidates.get("excluded", []), week),
+            ensure_ascii=False,
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
 
     parsed = None
     draft = draft_path.read_text("utf-8") if draft_path.exists() else None

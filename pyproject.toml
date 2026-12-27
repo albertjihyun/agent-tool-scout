@@ -7,10 +7,11 @@ name = "agent-tool-scout"
 version = "0.1.0"
 description = "주간 AI 에이전트 도구 리포트 파이프라인"
 requires-python = ">=3.12"
-dependencies = ["requests>=2.32", "PyYAML>=6.0"]
+# 버전을 고정하고 Dependabot PR로만 올린다. 새로 나온 버전이 오염됐을 때 바로 받지 않기 위해서다.
+dependencies = ["requests==2.34.2", "PyYAML==6.0.5"]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "responses>=0.25"]
+dev = ["pytest==9.2.0", "responses==0.26.3"]
 
 [tool.setuptools]
 packages = ["scout"]

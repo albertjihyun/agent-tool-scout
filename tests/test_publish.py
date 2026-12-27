@@ -228,3 +228,37 @@ def test_update_reported_replaces_entries_of_same_week():
         "b/two": {"week": "2026-W45", "section": "tools"},
         "c/three": {"week": "2026-W45", "section": "appendix"},
     }
+
+
+def test_excluded_repos_are_recorded_by_week_and_kept_out_of_report(setup):
+    data_dir, go = setup
+    path = data_dir / "data" / "excluded.json"
+    path.write_text(
+        json.dumps(
+            [
+                {"week": "2026-W44", "full_name": "old/x", "check": "fork"},
+                {"week": "2026-W45", "full_name": "stale/y", "check": "binary"},
+            ]
+        ),
+        encoding="utf-8",
+    )
+    cands = candidates([tool("a/one")]) | {
+        "excluded": [
+            {"full_name": "bad/z", "check": "binary", "detail": "GUP.exe", "stars": 600, "gain_7d": 500}
+        ],
+        "meta": META | {"excluded_count": 1},
+    }
+
+    client = go(cands, draft(["a/one"]))
+
+    assert json.loads(path.read_text(encoding="utf-8")) == [
+        {"week": "2026-W44", "full_name": "old/x", "check": "fork"},
+        {"week": "2026-W45", "full_name": "bad/z", "check": "binary", "detail": "GUP.exe", "stars": 600, "gain_7d": 500},
+    ]
+    body = client.issues[0]["body"]
+    assert "bad/z" not in body
+    assert "위험 신호로 제외 1개" in body
+
+
+def test_no_excluded_line_when_nothing_excluded():
+    assert "위험 신호" not in status_footer(META, "ko")

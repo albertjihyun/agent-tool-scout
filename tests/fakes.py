@@ -22,8 +22,19 @@ def repo_item(name, stars=1000, created_at="2025-01-01T00:00:00Z", **fields):
 
 
 class FakeClient:
-    def __init__(self, search_items=(), histories=None, repos=None, trees=None, releases=()):
+    def __init__(
+        self,
+        search_items=(),
+        histories=None,
+        repos=None,
+        trees=None,
+        releases=(),
+        raw=None,
+        name_search=None,
+    ):
         self.search_items = list(search_items)
+        self.raw = raw or {}
+        self.name_search = name_search or {}
         self.histories = histories or {}
         self.repos = repos or {}
         self.trees = trees or {}
@@ -32,8 +43,11 @@ class FakeClient:
         self.calls = Counter()
         self.incomplete_searches = 0
 
-    def search_repos(self, query):
+    def search_repos(self, query, sort="stars", max_pages=10):
         self.calls["search"] += 1
+        if query.endswith(" in:name"):
+            found = list(self.name_search.get(query.removesuffix(" in:name"), []))
+            return found, len(found)
         found = list(self.search_items)
         return found, len(found)
 
@@ -48,7 +62,12 @@ class FakeClient:
 
     def tree_paths(self, full_name, ref):
         self.calls["core"] += 1
-        return self.trees.get(full_name)
+        # 따로 정하지 않은 레포는 README만 있는 정상 레포로 본다. None을 넣으면 목록을 못 받은 경우.
+        return self.trees.get(full_name, ["README.md"])
+
+    def raw_text(self, full_name, ref, path):
+        self.calls["raw"] += 1
+        return self.raw.get((full_name, path))
 
     def releases(self, full_name, per_page=30):
         self.calls["core"] += 1

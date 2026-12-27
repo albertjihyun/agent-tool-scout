@@ -1,0 +1,21 @@
+# 워크플로우 액션은 커밋 해시로, Python 의존성은 정확한 버전으로 고정해 두었다.
+# 업데이트는 Dependabot PR로만 받고, 새 버전이 나온 뒤 7일을 기다린다.
+# 막 나온 버전이 오염된 경우 보통 며칠 안에 발견되어 내려가기 때문이다.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: "chore(workflow)"
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: "chore(config)"
