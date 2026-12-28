@@ -1,0 +1,1884 @@
+{
+  "window": {
+    "start": "2026-12-21",
+    "end": "2026-12-28",
+    "week": "2026-W52"
+  },
+  "tools": [
+    {
+      "full_name": "stablyai/orca",
+      "url": "https://github.com/stablyai/orca",
+      "description": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.",
+      "topics": [
+        "ade",
+        "agent-ide",
+        "ai-agents",
+        "automation",
+        "bot",
+        "claude-code",
+        "codex",
+        "ghostty",
+        "grok-bot",
+        "hermes-agent",
+        "mobile-app",
+        "openclaw",
+        "opencode",
+        "orchestration",
+        "pi",
+        "runtime",
+        "swarm",
+        "terminal",
+        "worktrees",
+        "yc-backed"
+      ],
+      "stars": 218129,
+      "gain_7d": 18240,
+      "forks": 14233,
+      "open_issues": 14530,
+      "pushed_at": "2026-12-28T06:51:54Z",
+      "created_at": "2026-03-17T03:28:57Z",
+      "license": "MIT",
+      "homepage": "https://orca.dev",
+      "structure": {
+        "skill_md_files": 12,
+        "claude_plugin": false,
+        "mcp_server_topic": false
+      },
+      "auto_run": {
+        "plugin_hooks": false,
+        "mcp_config": true
+      },
+      "inflation_suspect": false
+    },
+    {
+      "full_name": "ccch1mneyyy/dsh-Go",
+      "url": "https://github.com/ccch1mneyyy/dsh-Go",
+      "description": "dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。",
+      "topics": [
+        "ai-agent",
+        "android",
+        "android-app",
+        "coding-agent",
+        "deepseek",
+        "deepseek-harness",
+        "dsh",
+        "dsh-plugin",
+        "dsh-tui",
+        "flutter",
+        "llm"
+      ],
+      "stars": 82308,
+      "gain_7d": 15002,
+      "forks": 3419,
+      "open_issues": 2194,
+      "pushed_at": "2026-12-27T16:51:08Z",
+      "created_at": "2026-10-25T08:09:52Z",
+      "license": "AGPL-3.0",
+      "homepage": "go.chimneys.ai",
+      "structure": {
+        "skill_md_files": 19,
+        "claude_plugin": false,
+        "mcp_server_topic": false
+      },
+      "auto_run": {
+        "plugin_hooks": false,
+        "mcp_config": false
+      },
+      "inflation_suspect": false
+    },
+    {
+      "full_name": "NVIDIA/NOCA",
+      "url": "https://github.com/NVIDIA/NOCA",
+      "description": "NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines.",
+      "topics": [],
+      "stars": 13758,
+      "gain_7d": 9798,
+      "forks": 1222,
+      "open_issues": 128,
+      "pushed_at": "2026-12-23T04:48:08Z",
+      "created_at": "2026-07-21T22:04:12Z",
+      "license": "Apache-2.0",
+      "homepage": "https://docs.nvidia.com/noca/docs/overview",
+      "structure": {
+        "skill_md_files": 6,
+        "claude_plugin": false,
+        "mcp_server_topic": false
+      },
+      "auto_run": {
+        "plugin_hooks": false,
+        "mcp_config": false
+      },
+      "inflation_suspect": false
+    },
+    {
+      "full_name": "the-shop/mitnc",
+      "url": "https://github.com/the-shop/mitnc",
+      "description": "MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone except Anthropic, PBC",
+      "topics": [],
+      "stars": 25627,
+      "gain_7d": 9738,
+      "forks": 732,
+      "open_issues": 211,
+      "pushed_at": "2026-12-24T14:35:25Z",
+      "created_at": "2026-12-19T13:24:49Z",
+      "license": "NOASSERTION",
+      "homepage": "",
+      "structure": {
+        "skill_md_files": 0,
+        "claude_plugin": false,
+        "mcp_server_topic": false
+      },
+      "auto_run": {
+        "plugin_hooks": false,
+        "mcp_config": false
+      },
+      "inflation_suspect": false
+    },
+    {
+      "full_name": "walidboulanouar/freefall",
+      "url": "https://github.com/walidboulanouar/freefall",
+      "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
+      "topics": [
+        "ai-agent",
+        "claude",
+        "computer-use",
+        "desktop-agent",
+        "gemini",
+        "linux",
+        "llm",
+        "macos",
+        "mcp",
+        "open-source",
+        "openai",
+        "screen-agent",
+        "skydive-alternative",
+        "swift",
+        "swiftui",
+        "voice-assistant",
+        "voice-control",
+        "windows"
+      ],
+      "stars": 45655,
+      "gain_7d": 8796,
+      "forks": 7509,
+      "open_issues": 2555,
+      "pushed_at": "2026-12-28T03:57:50Z",
+      "created_at": "2026-12-15T00:03:35Z",
+      "license": "MIT",
+      "homepage": "freefall.run",
+      "structure": {
+        "skill_md_files": 0,
+        "claude_plugin": false,
+        "mcp_server_topic": false
+      },
+      "auto_run": {
+        "plugin_hooks": false,
+        "mcp_config": false
+      },
+      "inflation_suspect": false
+    },
+    {
+      "full_name": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "description": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
+      "topics": [
+        "ai-skills",
+        "antigravity",
+        "claude",
+        "claude-code",
+        "codex",
+        "command-line",
+        "copilot",
+        "cursor-ai",
+        "html5",
+        "kiro",
+        "landing-page",
+        "mobile-ui",
+        "qoder",
+        "react",
+        "tailwindcss",
+        "trae",
+        "ui-design",
+        "uikit",
+        "windsurf-ai"
+      ],
+      "stars": 174072,
+      "gain_7d": 8057,
+      "forks": 18052,
+      "open_issues": 229,
+      "pushed_at": "2026-12-27T22:07:15Z",
+      "created_at": "2025-11-30T11:36:31Z",
+      "license": "MIT",
+      "homepage": "https://www.uupm.cc/",
+      "structure": {
+        "skill_md_files": 13,
+        "claude_plugin": true,
+        "mcp_server_topic": false
+      },
+      "auto_run": {
+        "plugin_hooks": false,
+        "mcp_config": true
+      },
+      "inflation_suspect": false
+    },
+    {
+      "full_name": "pingdotgg/t3code",
+      "url": "https://github.com/pingdotgg/t3code",
+      "description": "The best way to control Claude Code, Codex and more from any computer or phone",
+      "topics": [
+        "agent-orchestration",
+        "agents",
+        "ai",
+        "chatgpt",
+        "claude",
+        "claude-code",
+        "code",
+        "vibe-coding"
+      ],
+      "stars": 114587,
+      "gain_7d": 7892,
+      "forks": 18790,
+      "open_issues": 3111,
+      "pushed_at": "2026-12-28T06:48:58Z",
+      "created_at": "2026-02-08T23:46:22Z",
+      "license": "MIT",
+      "homepage": "https://t3.codes",
+      "structure": {
+        "skill_md_files": 41,
+        "claude_plugin": false,
+        "mcp_server_topic": false
+      },
+      "auto_run": {
+        "plugin_hooks": false,
+        "mcp_config": false
+      },
+      "inflation_suspect": false
+    },
+    {
+      "full_name": "kalil0321/reverse-api-engineer",
+      "url": "https://github.com/kalil0321/reverse-api-engineer",
+      "description": "Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.",
+      "topics": [],
+      "stars": 14153,
+      "gain_7d": 7649,
+      "forks": 1321,
+      "open_issues": 10,
+      "pushed_at": "2026-12-28T01:07:34Z",
+      "created_at": "2025-12-23T14:04:45Z",
+      "license": "MIT",
+      "homepage": "https://reverseapi.dev",
+      "structure": {
+        "skill_md_files": 1,
+        "claude_plugin": false,
+        "mcp_server_topic": false
+      },
+      "auto_run": {
+        "plugin_hooks": false,
+        "mcp_config": false
+      },
+      "inflation_suspect": false
+    },
+    {
+      "full_name": "morluto/rea",
+      "url": "https://github.com/morluto/rea",
+      "description": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries.   Discord:                  https://discord.gg/reatools",
+      "topics": [
+        "agent-skills",
+        "ai",
+        "android",
+        "blood",
+        "claude-code",
+        "cli",
+        "cpp",
+        "dsh-plugin",
+        "html",
+        "java",
+        "javascript",
+        "linux",
+        "mcp",
+        "nodejs",
+        "python",
+        "rea",
+        "react",
+        "rust",
+        "touhou",
+        "typescript"
+      ],
+      "stars": 513073,
+      "gain_7d": 7513,
+      "forks": 121682,
+      "open_issues": 1057,
+      "pushed_at": "2026-12-28T06:46:01Z",
+      "created_at": "2026-04-14T00:51:32Z",
+      "license": "MIT",
+      "homepage": "https://rea.tools",
+      "structure": {
+        "skill_md_files": 8,
+        "claude_plugin": true,
+        "mcp_server_topic": false
+      },
+      "auto_run": {
+        "plugin_hooks": false,
+        "mcp_config": false
+      },
+      "inflation_suspect": false
+    },
+    {
+      "full_name": "BaaRai/ARTEX",
+      "url": "https://github.com/BaaRai/ARTEX",
+      "description": "ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings. Community continuation of Autumn-27/ARTEX, AGPL-3.0.",
+      "topics": [
+        "ai",
+        "ai-agents",
+        "artex",
+        "autonomous-agents",
+        "bug-bounty",
+        "docker",
+        "golang",
+        "linux",
+        "llm",
+        "mcp",
+        "nextjs",
+        "penetration-testing",
+        "pentest",
+        "postgresql",
+        "rea",
+        "red-team",
+        "security",
+        "security-automation",
+        "sqlite",
+        "typescript"
+      ],
+      "stars": 55423,
+      "gain_7d": 7471,
+      "forks": 19820,
+      "open_issues": 318,
+      "pushed_at": "2026-12-28T05:47:31Z",
+      "created_at": "2026-10-08T21:14:39Z",
+      "license": "AGPL-3.0",
+      "homepage": "",
+      "structure": {
+        "skill_md_files": 23,
+        "claude_plugin": false,
+        "mcp_server_topic": false
+      },
+      "auto_run": {
+        "plugin_hooks": false,
+        "mcp_config": false
+      },
+      "inflation_suspect": false
+    },
+    {
+      "full_name": "yetone/alma",
+      "url": "https://github.com/yetone/alma",
+      "description": "AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android",
+      "topics": [],
+      "stars": 7258,
+      "gain_7d": 7258,
+      "forks": 1121,
+      "open_issues": 646,
+      "pushed_at": "2026-12-28T04:55:54Z",
+      "created_at": "2026-12-24T12:09:19Z",
+      "license": "MIT",
+      "homepage": "https://alma.now",
+      "structure": {
+        "skill_md_files": 53,
+        "claude_plugin": false,
+        "mcp_server_topic": false
+      },
+      "auto_run": {
+        "plugin_hooks": false,
+        "mcp_config": false
+      },
+      "inflation_suspect": false
+    },
+    {
+      "full_name": "Leonxlnx/cinetic",
+      "url": "https://github.com/Leonxlnx/cinetic",
+      "description": "Cinematic launch films and motion design from code, directed by your coding agent.",
+      "topics": [
+        "agent-skills",
+        "claude-code",
+        "claude-skills",
+        "launch-video",
+        "motion-design",
+        "remotion"
+      ],
+      "stars": 14690,
+      "gain_7d": 7175,
+      "forks": 930,
+      "open_issues": 74,
+      "pushed_at": "2026-12-26T18:28:23Z",
+      "created_at": "2026-09-28T22:57:22Z",
+      "license": "MIT",
+      "homepage": "",
+      "structure": {
+        "skill_md_files": 2,
+        "claude_plugin": true,
+        "mcp_server_topic": false
+      },
+      "auto_run": {
+        "plugin_hooks": false,
+        "mcp_config": false
+      },
+      "inflation_suspect": false
+    },
+    {
+      "full_name": "wrong-nebula/sculta",
+      "url": "https://github.com/wrong-nebula/sculta",
+      "description": "A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server",
+      "topics": [
+        "3d",
+        "3mf",
+        "ai-agents",
+        "cad",
+        "gltf",
+        "mcp",
+        "rust",
+        "step"
+      ],
+      "stars": 40689,
+      "gain_7d": 6275,
+      "forks": 3119,
+      "open_issues": 271,
+      "pushed_at": "2026-12-28T04:42:27Z",
+      "created_at": "2026-12-02T18:09:07Z",
+      "license": "GPL-3.0",
+      "homepage": "",
+      "structure": {
+        "skill_md_files": 1,
+        "claude_plugin": false,
+        "mcp_server_topic": false
+      },
+      "auto_run": {
+        "plugin_hooks": false,
+        "mcp_config": false
+      },
+      "inflation_suspect": false
+    },
+    {
+      "full_name": "Thysrael/Horizon",
+      "url": "https://github.com/Thysrael/Horizon",
+      "description": "📡 Your personal AI news radar. Less noise, more signal. | 用 AI 构建你专属的新闻雷达",
+      "topics": [
+        "aggregator",
+        "feishu-bot",
+        "llm",
+        "mcp",
+        "news",
+        "openclaw",
+        "personal-assistant",
+        "python",
+        "webhook"
+      ],
+      "stars": 21647,
+      "gain_7d": 5585,
+      "forks": 2886,
+      "open_issues": 16,
+      "pushed_at": "2026-12-28T03:37:45Z",
+      "created_at": "2026-02-20T08:22:45Z",
+      "license": "MIT",
+      "homepage": "https://www.horizon1123.top",
+      "structure": {
+        "skill_md_files": 1,
+        "claude_plugin": false,
+        "mcp_server_topic": false
+      },
+      "auto_run": {
+        "plugin_hooks": false,
+        "mcp_config": false
+      },
+      "inflation_suspect": false
+    },
+    {
+      "full_name": "BitterSecurity/Decepticon",
+      "url": "https://github.com/BitterSecurity/Decepticon",
+      "description": "Autonomous Hacking Agent for Red Team",
+      "topics": [
+        "agent",
+        "ai",
+        "ai-penetration-testing",
+        "aof",
+        "autonomous-exploit-testing",
+        "cybersecurity",
+        "generative-ai",
+        "hacking",
+        "langchain",
+        "langgraph",
+        "llm",
+        "pentest",
+        "pentesting"
+      ],
+      "stars": 26515,
+      "gain_7d": 5283,
+      "forks": 4626,
+      "open_issues": 88,
+      "pushed_at": "2026-12-28T06:47:23Z",
+      "created_at": "2025-06-06T12:55:02Z",
+      "license": "Apache-2.0",
+      "homepage": "https://decepticon.red",
+      "structure": {
+        "skill_md_files": 333,
+        "claude_plugin": false,
+        "mcp_server_topic": false
+      },
+      "auto_run": {
+        "plugin_hooks": false,
+        "mcp_config": false
+      },
+      "inflation_suspect": false
+    },
+    {
+      "full_name": "affaan-m/ECC",
+      "url": "https://github.com/affaan-m/ECC",
+      "description": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
+      "topics": [
+        "ai-agents",
+        "anthropic",
+        "claude",
+        "claude-code",
+        "developer-tools",
+        "llm",
+        "mcp",
+        "productivity"
+      ],
+      "stars": 330581,
+      "gain_7d": 5055,
+      "forks": 48141,
+      "open_issues": 308,
+      "pushed_at": "2026-12-28T04:55:52Z",
+      "created_at": "2026-01-18T00:51:51Z",
+      "license": "MIT",
+      "homepage": "https://ecc.tools",
+      "structure": {
+        "skill_md_files": 1143,
+        "claude_plugin": true,
+        "mcp_server_topic": false
+      },
+      "auto_run": {
+        "plugin_hooks": true,
+        "mcp_config": true
+      },
+      "inflation_suspect": false
+    },
+    {
+      "full_name": "Panniantong/Agent-Reach",
+      "url": "https://github.com/Panniantong/Agent-Reach",
+      "description": "Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees.",
+      "topics": [
+        "agent-infrastructure",
+        "ai-agent",
+        "ai-search",
+        "automation",
+        "bilibili",
+        "claude-code",
+        "cli",
+        "cursor",
+        "free-api",
+        "llm-tools",
+        "mcp",
+        "python",
+        "reddit-scraper",
+        "twitter-scraper",
+        "web-scraper",
+        "xiaohongshu",
+        "youtube-transcript"
+      ],
+      "stars": 127442,
+      "gain_7d": 4996,
+      "forks": 11536,
+      "open_issues": 294,
+      "pushed_at": "2026-12-24T13:38:02Z",
+      "created_at": "2026-02-24T02:10:24Z",
+      "license": "MIT",
+      "homepage": "https://agent-reach.ai",
+      "structure": {
+        "skill_md_files": 1,
+        "claude_plugin": true,
+        "mcp_server_topic": false
+      },
+      "auto_run": {
+        "plugin_hooks": false,
+        "mcp_config": false
+      },
+      "inflation_suspect": false
+    },
+    {
+      "full_name": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills",
+      "description": "Skills for Real Engineers. Straight from my .agents directory.",
+      "topics": [],
+      "stars": 358788,
+      "gain_7d": 4964,
+      "forks": 30367,
+      "open_issues": 227,
+      "pushed_at": "2026-12-27T21:34:04Z",
+      "created_at": "2026-02-03T11:15:53Z",
+      "license": "MIT",
+      "homepage": "https://aihero.dev/skills",
+      "structure": {
+        "skill_md_files": 39,
+        "claude_plugin": true,
+        "mcp_server_topic": false
+      },
+      "auto_run": {
+        "plugin_hooks": false,
+        "mcp_config": false
+      },
+      "inflation_suspect": false
+    },
+    {
+      "full_name": "PopostAI/popost",
+      "url": "https://github.com/PopostAI/popost",
+      "description": "Remake viral videos and image posts with AI agents. Turn links from 10+ platforms, including TikTok, Instagram, and YouTube, into editable projects. 200+ templates and support for 20+ agents including Codex and Claude Code. Free to run locally.",
+      "topics": [
+        "agent-skills",
+        "ai-agents",
+        "ai-video",
+        "carousel-generator",
+        "claude-code",
+        "codex",
+        "content-creation",
+        "content-repurposing",
+        "image-editing",
+        "image-generation",
+        "instagram",
+        "post-to-code",
+        "social-media",
+        "tiktok",
+        "video-automation",
+        "video-clone",
+        "video-editing",
+        "video-generation",
+        "xiaohongshu",
+        "youtube"
+      ],
+      "stars": 12211,
+      "gain_7d": 4926,
+      "forks": 767,
+      "open_issues": 3,
+      "pushed_at": "2026-12-27T05:15:09Z",
+      "created_at": "2026-11-19T07:20:33Z",
+      "license": "NOASSERTION",
+      "homepage": "https://popost.ai",
+      "structure": {
+        "skill_md_files": 1,
+        "claude_plugin": false,
+        "mcp_server_topic": false
+      },
+      "auto_run": {
+        "plugin_hooks": false,
+        "mcp_config": false
+      },
+      "inflation_suspect": false
+    },
+    {
+      "full_name": "VoltAgent/awesome-design-md",
+      "url": "https://github.com/VoltAgent/awesome-design-md",
+      "description": "A collection of DESIGN.md files analysis by popular brand design systems. Drop one into your project and let coding agents generate a matching UI.",
+      "topics": [
+        "awesome-list",
+        "design-md",
+        "design-system",
+        "design-tokens",
+        "figma",
+        "landing-page",
+        "vibe-coding",
+        "vibe-design",
+        "vibecoding"
+      ],
+      "stars": 147413,
+      "gain_7d": 4089,
+      "forks": 15691,
+      "open_issues": 312,
+      "pushed_at": "2026-12-21T15:13:32Z",
+      "created_at": "2026-03-31T16:37:01Z",
+      "license": "MIT",
+      "homepage": "https://getdesign.md/design-md-pro",
+      "structure": {
+        "skill_md_files": 0,
+        "claude_plugin": false,
+        "mcp_server_topic": false
+      },
+      "auto_run": {
+        "plugin_hooks": false,
+        "mcp_config": false
+      },
+      "inflation_suspect": false
+    },
+    {
+      "full_name": "heygen-com/hyperframes",
+      "url": "https://github.com/heygen-com/hyperframes",
+      "description": "Open-source AI video editor: edit your footage, create and remake any video with Claude Code, Codex or HyperFrames Studio app. Write HTML, render MP4. By HeyGen.",
+      "topics": [
+        "agent-skills",
+        "ai",
+        "ai-agents",
+        "ai-video",
+        "ai-video-editor",
+        "animation",
+        "claude-code",
+        "ffmpeg",
+        "gsap",
+        "html",
+        "html-to-video",
+        "mcp",
+        "motion-graphics",
+        "puppeteer",
+        "remotion-alternative",
+        "rendering",
+        "typescript",
+        "video-editing",
+        "video-editor",
+        "video-generation"
+      ],
+      "stars": 115172,
+      "gain_7d": 4060,
+      "forks": 11044,
+      "open_issues": 307,
+      "pushed_at": "2026-12-28T06:42:27Z",
+      "created_at": "2026-03-10T01:51:06Z",
+      "license": "Apache-2.0",
+      "homepage": "https://hyperframes.studio",
+      "structure": {
+        "skill_md_files": 30,
+        "claude_plugin": true,
+        "mcp_server_topic": false
+      },
+      "auto_run": {
+        "plugin_hooks": false,
+        "mcp_config": false
+      },
+      "inflation_suspect": false
+    },
+    {
+      "full_name": "deepseek-ai/deepseek-harness",
+      "url": "https://github.com/deepseek-ai/deepseek-harness",
+      "description": "DeepSeek Harness: Everything is a Plugin.",
+      "topics": [
+        "ai-agents",
+        "cordis",
+        "dsh",
+        "dsh-plugin"
+      ],
+      "stars": 301373,
+      "gain_7d": 3618,
+      "forks": 37986,
+      "open_issues": 0,
+      "pushed_at": "2026-12-26T16:13:33Z",
+      "created_at": "2026-08-13T11:56:32Z",
+      "license": "MIT",
+      "homepage": "https://deepseek.com/harness",
+      "structure": {
+        "skill_md_files": 39,
+        "claude_plugin": false,
+        "mcp_server_topic": false
+      },
+      "auto_run": {
+        "plugin_hooks": true,
+        "mcp_config": false
+      },
+      "inflation_suspect": false
+    },
+    {
+      "full_name": "context-dot-dev/blood-browser",
+      "url": "https://github.com/context-dot-dev/blood-browser",
+      "description": "A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file",
+      "topics": [
+        "automation",
+        "blood",
+        "browser",
+        "cdp",
+        "headless-browser",
+        "mcp",
+        "playwright",
+        "puppeteer",
+        "selenium",
+        "web-scraping"
+      ],
+      "stars": 3549,
+      "gain_7d": 3549,
+      "forks": 247,
+      "open_issues": 184,
+      "pushed_at": "2026-12-28T05:42:57Z",
+      "created_at": "2026-12-25T22:36:33Z",
+      "license": "MIT",
+      "homepage": "https://bloodbrowser.context.dev",
+      "structure": {
+        "skill_md_files": 0,
+        "claude_plugin": true,
+        "mcp_server_topic": false
+      },
+      "auto_run": {
+        "plugin_hooks": false,
+        "mcp_config": true
+      },
+      "inflation_suspect": false
+    },
+    {
+      "full_name": "obra/superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "description": "An agentic skills framework & software development methodology that works.",
+      "topics": [
+        "ai",
+        "brainstorming",
+        "coding",
+        "obra",
+        "sdlc",
+        "skills",
+        "subagent-driven-development",
+        "superpowers"
+      ],
+      "stars": 344662,
+      "gain_7d": 3468,
+      "forks": 30553,
+      "open_issues": 255,
+      "pushed_at": "2026-12-25T21:18:50Z",
+      "created_at": "2025-10-09T19:45:18Z",
+      "license": "MIT",
+      "homepage": "",
+      "structure": {
+        "skill_md_files": 15,
+        "claude_plugin": true,
+        "mcp_server_topic": false
+      },
+      "auto_run": {
+        "plugin_hooks": true,
+        "mcp_config": false
+      },
+      "inflation_suspect": false
+    },
+    {
+      "full_name": "h4ckf0r0day/obscura",
+      "url": "https://github.com/h4ckf0r0day/obscura",
+      "description": "The headless browser for AI agents and web scraping",
+      "topics": [
+        "antidetect",
+        "antidetect-browser",
+        "browser",
+        "browser-automation",
+        "cdp",
+        "headless",
+        "playwright",
+        "puppeteer",
+        "rust"
+      ],
+      "stars": 45654,
+      "gain_7d": 3423,
+      "forks": 3722,
+      "open_issues": 492,
+      "pushed_at": "2026-12-27T20:22:01Z",
+      "created_at": "2026-04-13T10:31:41Z",
+      "license": "Apache-2.0",
+      "homepage": "https://obscura.sh",
+      "structure": {
+        "skill_md_files": 1,
+        "claude_plugin": false,
+        "mcp_server_topic": false
+      },
+      "auto_run": {
+        "plugin_hooks": false,
+        "mcp_config": false
+      },
+      "inflation_suspect": false
+    },
+    {
+      "full_name": "future-agi/future-agi",
+      "url": "https://github.com/future-agi/future-agi",
+      "description": "Open-source, end-to-end platform for evaluating, observing, and improving LLM and AI agent applications. Tracing · Evals · Simulations · Datasets · Gateway · Guardrails. Self-hostable. Apache 2.0.",
+      "topics": [
+        "agent-evaluation",
+        "ai-agents",
+        "ai-evals",
+        "ai-gateway",
+        "ai-observability",
+        "evals",
+        "evaluation-framework",
+        "guardrails",
+        "hallucination-detection",
+        "llm-evaluation",
+        "llm-observability",
+        "llm-tracing",
+        "llmops",
+        "model-evaluation",
+        "observability",
+        "opentelemetry",
+        "rag-evaluation",
+        "simulation",
+        "telemetry",
+        "tracing"
+      ],
+      "stars": 7091,
+      "gain_7d": 3371,
+      "forks": 820,
+      "open_issues": 1253,
+      "pushed_at": "2026-12-28T06:50:09Z",
+      "created_at": "2026-04-23T14:11:31Z",
+      "license": "Apache-2.0",
+      "homepage": "https://futureagi.com",
+      "structure": {
+        "skill_md_files": 11,
+        "claude_plugin": false,
+        "mcp_server_topic": false
+      },
+      "auto_run": {
+        "plugin_hooks": false,
+        "mcp_config": false
+      },
+      "inflation_suspect": false
+    },
+    {
+      "full_name": "google-gemini/demolab",
+      "url": "https://github.com/google-gemini/demolab",
+      "description": "Skills, prompts, and scripts used to build and reproduce Gemini model demos",
+      "topics": [],
+      "stars": 11466,
+      "gain_7d": 3346,
+      "forks": 707,
+      "open_issues": 13,
+      "pushed_at": "2026-12-24T15:00:21Z",
+      "created_at": "2026-10-20T10:05:59Z",
+      "license": "Apache-2.0",
+      "homepage": "",
+      "structure": {
+        "skill_md_files": 4,
+        "claude_plugin": true,
+        "mcp_server_topic": false
+      },
+      "auto_run": {
+        "plugin_hooks": false,
+        "mcp_config": false
+      },
+      "inflation_suspect": false
+    },
+    {
+      "full_name": "HKUDS/Vibe-Trading",
+      "url": "https://github.com/HKUDS/Vibe-Trading",
+      "description": "\"Vibe-Trading: Your Personal Trading Agent\"",
+      "topics": [
+        "ai-agent",
+        "algorithmic-trading",
+        "backtesting",
+        "fintech",
+        "llm",
+        "mcp",
+        "multi-agent",
+        "python",
+        "quantitative-finance",
+        "trading"
+      ],
+      "stars": 44388,
+      "gain_7d": 3270,
+      "forks": 6956,
+      "open_issues": 128,
+      "pushed_at": "2026-12-27T17:29:53Z",
+      "created_at": "2026-04-01T09:52:20Z",
+      "license": "MIT",
+      "homepage": "https://vibetrading.wiki/",
+      "structure": {
+        "skill_md_files": 87,
+        "claude_plugin": false,
+        "mcp_server_topic": false
+      },
+      "auto_run": {
+        "plugin_hooks": false,
+        "mcp_config": false
+      },
+      "inflation_suspect": false
+    },
+    {
+      "full_name": "pbakaus/impeccable",
+      "url": "https://github.com/pbakaus/impeccable",
+      "description": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
+      "topics": [
+        "agent-skills",
+        "ai",
+        "anti-slop",
+        "design",
+        "slop"
+      ],
+      "stars": 131841,
+      "gain_7d": 2982,
+      "forks": 8085,
+      "open_issues": 69,
+      "pushed_at": "2026-12-28T01:33:25Z",
+      "created_at": "2025-11-16T01:52:04Z",
+      "license": "Apache-2.0",
+      "homepage": "https://impeccable.style",
+      "structure": {
+        "skill_md_files": 26,
+        "claude_plugin": true,
+        "mcp_server_topic": false
+      },
+      "auto_run": {
+        "plugin_hooks": true,
+        "mcp_config": false
+      },
+      "inflation_suspect": false
+    },
+    {
+      "full_name": "ruvnet/RuView",
+      "url": "https://github.com/ruvnet/RuView",
+      "description": "π RuView turns commodity WiFi signals into real-time spatial intelligence, vital sign monitoring, and presence detection — all without a single pixel of video.",
+      "topics": [
+        "claude",
+        "claude-code",
+        "esp32",
+        "firmware",
+        "home-assistant",
+        "home-automation",
+        "iot",
+        "mcp",
+        "monitoring",
+        "networking",
+        "pose-estimation",
+        "react",
+        "rf",
+        "self-learning",
+        "spatial-intelligence",
+        "typescript",
+        "webassembly",
+        "wifi",
+        "wifi-security"
+      ],
+      "stars": 110631,
+      "gain_7d": 2859,
+      "forks": 14239,
+      "open_issues": 475,
+      "pushed_at": "2026-12-28T06:21:10Z",
+      "created_at": "2025-06-07T04:32:30Z",
+      "license": "MIT",
+      "homepage": "https://cognitum.one",
+      "structure": {
+        "skill_md_files": 54,
+        "claude_plugin": true,
+        "mcp_server_topic": false
+      },
+      "auto_run": {
+        "plugin_hooks": true,
+        "mcp_config": true
+      },
+      "inflation_suspect": false
+    },
+    {
+      "full_name": "anthropics/skills",
+      "url": "https://github.com/anthropics/skills",
+      "description": "Public repository for Agent Skills",
+      "topics": [
+        "agent-skills"
+      ],
+      "stars": 212903,
+      "gain_7d": 2716,
+      "forks": 24836,
+      "open_issues": 1693,
+      "pushed_at": "2026-12-22T19:50:01Z",
+      "created_at": "2025-09-22T15:53:31Z",
+      "license": null,
+      "homepage": "",
+      "structure": {
+        "skill_md_files": 20,
+        "claude_plugin": true,
+        "mcp_server_topic": false
+      },
+      "auto_run": {
+        "plugin_hooks": false,
+        "mcp_config": false
+      },
+      "inflation_suspect": false
+    },
+    {
+      "full_name": "Leonxlnx/taste-skill",
+      "url": "https://github.com/Leonxlnx/taste-skill",
+      "description": "Agent skills that give coding agents taste: art direction, reference images and a browser check instead of generic AI pages",
+      "topics": [
+        "agent-skills",
+        "ai-agents",
+        "anti-slop",
+        "claude-code",
+        "codex",
+        "cursor",
+        "design-system",
+        "frontend",
+        "landing-page",
+        "ui-design",
+        "web-design"
+      ],
+      "stars": 134336,
+      "gain_7d": 2662,
+      "forks": 9138,
+      "open_issues": 71,
+      "pushed_at": "2026-12-28T04:46:17Z",
+      "created_at": "2026-02-19T21:44:05Z",
+      "license": "MIT",
+      "homepage": "https://tasteskill.dev",
+      "structure": {
+        "skill_md_files": 17,
+        "claude_plugin": true,
+        "mcp_server_topic": false
+      },
+      "auto_run": {
+        "plugin_hooks": false,
+        "mcp_config": false
+      },
+      "inflation_suspect": false
+    },
+    {
+      "full_name": "0x0funky/agent-sprite-forge",
+      "url": "https://github.com/0x0funky/agent-sprite-forge",
+      "description": "Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser.",
+      "topics": [
+        "agent-skills",
+        "antigravity",
+        "claude-code",
+        "codex",
+        "gemini",
+        "grok",
+        "grok-build",
+        "pixel-art",
+        "sprite-generator"
+      ],
+      "stars": 9557,
+      "gain_7d": 2653,
+      "forks": 857,
+      "open_issues": 26,
+      "pushed_at": "2026-12-27T16:57:19Z",
+      "created_at": "2026-04-23T20:52:52Z",
+      "license": "MIT",
+      "homepage": "",
+      "structure": {
+        "skill_md_files": 5,
+        "claude_plugin": true,
+        "mcp_server_topic": false
+      },
+      "auto_run": {
+        "plugin_hooks": false,
+        "mcp_config": false
+      },
+      "inflation_suspect": false
+    },
+    {
+      "full_name": "MengTo/Skills",
+      "url": "https://github.com/MengTo/Skills",
+      "description": "Agent skills for designers and builders using Codex, Claude, Cursor, and other AI coding agents. At DesignCode, I teach courses on using AI tools to build apps and games.",
+      "topics": [],
+      "stars": 14400,
+      "gain_7d": 2580,
+      "forks": 1480,
+      "open_issues": 25,
+      "pushed_at": "2026-12-21T09:29:42Z",
+      "created_at": "2026-02-03T10:10:55Z",
+      "license": "MIT",
+      "homepage": "https://designcode.io",
+      "structure": {
+        "skill_md_files": 310,
+        "claude_plugin": false,
+        "mcp_server_topic": false
+      },
+      "auto_run": {
+        "plugin_hooks": false,
+        "mcp_config": false
+      },
+      "inflation_suspect": false
+    },
+    {
+      "full_name": "sickn33/agentic-awesome-skills",
+      "url": "https://github.com/sickn33/agentic-awesome-skills",
+      "description": "4,009+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.",
+      "topics": [
+        "agent-skills",
+        "agentic-skills",
+        "ai-agent-skills",
+        "ai-agents",
+        "ai-coding",
+        "ai-workflows",
+        "antigravity",
+        "antigravity-skills",
+        "claude-code",
+        "claude-code-skills",
+        "codex-cli",
+        "codex-skills",
+        "cursor",
+        "cursor-skills",
+        "developer-tools",
+        "gemini-cli",
+        "gemini-skills",
+        "kiro",
+        "mcp",
+        "skill-library"
+      ],
+      "stars": 55531,
+      "gain_7d": 2553,
+      "forks": 7954,
+      "open_issues": 20,
+      "pushed_at": "2026-12-27T22:24:52Z",
+      "created_at": "2026-01-14T17:48:09Z",
+      "license": "MIT",
+      "homepage": "https://aaskills.tech/",
+      "structure": {
+        "skill_md_files": 10772,
+        "claude_plugin": true,
+        "mcp_server_topic": false
+      },
+      "auto_run": {
+        "plugin_hooks": false,
+        "mcp_config": true
+      },
+      "inflation_suspect": false
+    },
+    {
+      "full_name": "saadkamal/opensky",
+      "url": "https://github.com/saadkamal/opensky",
+      "description": "The best open-source alternative to OpenAI Skydive for macOS, Windows and Linux. Control your desktop by voice or text with ChatGPT or Gemini Live, or run offline with Ollama and Whisper.",
+      "topics": [
+        "ai-agent",
+        "chatgpt",
+        "codex",
+        "computer-use",
+        "desktop-agent",
+        "desktop-automation",
+        "electron",
+        "gemini-live",
+        "hyprland",
+        "linux",
+        "macos",
+        "ollama",
+        "omarchy",
+        "openai-skydive",
+        "openrouter",
+        "skydive",
+        "skydive-alternative",
+        "voice-assistant",
+        "voice-control",
+        "windows"
+      ],
+      "stars": 9277,
+      "gain_7d": 2540,
+      "forks": 1387,
+      "open_issues": 42,
+      "pushed_at": "2026-12-28T05:20:17Z",
+      "created_at": "2026-12-14T22:23:08Z",
+      "license": "MIT",
+      "homepage": "https://saadkamal.github.io/opensky/",
+      "structure": {
+        "skill_md_files": 0,
+        "claude_plugin": false,
+        "mcp_server_topic": false
+      },
+      "auto_run": {
+        "plugin_hooks": false,
+        "mcp_config": false
+      },
+      "inflation_suspect": false
+    },
+    {
+      "full_name": "alibaba/open-code-review",
+      "url": "https://github.com/alibaba/open-code-review",
+      "description": "Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible.",
+      "topics": [
+        "agent",
+        "agent-skills",
+        "code-review",
+        "code-review-assistant",
+        "harness",
+        "repository-level-context"
+      ],
+      "stars": 62176,
+      "gain_7d": 2525,
+      "forks": 4820,
+      "open_issues": 344,
+      "pushed_at": "2026-12-28T05:43:45Z",
+      "created_at": "2026-05-18T02:16:36Z",
+      "license": "Apache-2.0",
+      "homepage": "https://open-codereview.ai",
+      "structure": {
+        "skill_md_files": 6,
+        "claude_plugin": true,
+        "mcp_server_topic": false
+      },
+      "auto_run": {
+        "plugin_hooks": false,
+        "mcp_config": false
+      },
+      "inflation_suspect": false
+    },
+    {
+      "full_name": "DeadInternetStudios/100x-engineer-skill",
+      "url": "https://github.com/DeadInternetStudios/100x-engineer-skill",
+      "description": "100x is a skill by a former Cursor engineer that turns prompts into formally verified, production-ready code",
+      "topics": [
+        "agent-skill",
+        "agent-tools",
+        "agentic-engineering",
+        "ai-agent-skills",
+        "ai-code-review",
+        "ai-skills",
+        "claude-code-plugins",
+        "codex-skill",
+        "cursor-ai",
+        "devin",
+        "dsh-plugin",
+        "formal-methods",
+        "formal-verification",
+        "model-checking",
+        "mutation-testing",
+        "property-based-testing",
+        "qwen-code",
+        "skill-library",
+        "software-testing",
+        "verification"
+      ],
+      "stars": 10963,
+      "gain_7d": 2508,
+      "forks": 692,
+      "open_issues": 0,
+      "pushed_at": "2026-12-28T05:25:51Z",
+      "created_at": "2026-11-23T11:06:07Z",
+      "license": "MIT",
+      "homepage": "",
+      "structure": {
+        "skill_md_files": 30,
+        "claude_plugin": true,
+        "mcp_server_topic": false
+      },
+      "auto_run": {
+        "plugin_hooks": false,
+        "mcp_config": false
+      },
+      "inflation_suspect": false
+    },
+    {
+      "full_name": "Graphify-Labs/graphify",
+      "url": "https://github.com/Graphify-Labs/graphify",
+      "description": "Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphify skill for Claude Code, Cursor, Codex, and Gemini CLI: local deterministic AST parsing, every edge explained, no vector store.",
+      "topics": [
+        "ai-agents",
+        "antigravity",
+        "ast",
+        "claude-code",
+        "code-analysis",
+        "code-search",
+        "codex",
+        "cursor",
+        "developer-tools",
+        "gemini",
+        "graphify",
+        "graphrag",
+        "knowledge-graph",
+        "leiden",
+        "llm",
+        "mcp",
+        "openclaw",
+        "rag",
+        "skills",
+        "tree-sitter"
+      ],
+      "stars": 165687,
+      "gain_7d": 2493,
+      "forks": 16042,
+      "open_issues": 2099,
+      "pushed_at": "2026-12-28T05:18:35Z",
+      "created_at": "2026-04-03T15:49:07Z",
+      "license": "Apache-2.0",
+      "homepage": "graphify.com",
+      "structure": {
+        "skill_md_files": 1,
+        "claude_plugin": true,
+        "mcp_server_topic": false
+      },
+      "auto_run": {
+        "plugin_hooks": true,
+        "mcp_config": false
+      },
+      "inflation_suspect": false
+    },
+    {
+      "full_name": "firecrawl/firecrawl",
+      "url": "https://github.com/firecrawl/firecrawl",
+      "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+      "topics": [
+        "ai",
+        "ai-agents",
+        "ai-crawler",
+        "ai-scraping",
+        "ai-search",
+        "crawler",
+        "data-extraction",
+        "html-to-markdown",
+        "llm",
+        "markdown",
+        "scraper",
+        "scraping",
+        "web-crawler",
+        "web-data",
+        "web-data-extraction",
+        "web-scraper",
+        "web-scraping",
+        "web-search",
+        "webscraping"
+      ],
+      "stars": 224700,
+      "gain_7d": 2438,
+      "forks": 11727,
+      "open_issues": 1195,
+      "pushed_at": "2026-12-28T06:51:13Z",
+      "created_at": "2024-04-15T21:02:29Z",
+      "license": "AGPL-3.0",
+      "homepage": "https://firecrawl.dev",
+      "structure": {
+        "skill_md_files": 5,
+        "claude_plugin": false,
+        "mcp_server_topic": false
+      },
+      "auto_run": {
+        "plugin_hooks": false,
+        "mcp_config": false
+      },
+      "inflation_suspect": false
+    },
+    {
+      "full_name": "anomalyco/opencode",
+      "url": "https://github.com/anomalyco/opencode",
+      "description": "The open source coding agent.",
+      "topics": [],
+      "stars": 236997,
+      "gain_7d": 2323,
+      "forks": 32837,
+      "open_issues": 3668,
+      "pushed_at": "2026-12-28T06:28:01Z",
+      "created_at": "2025-04-30T20:08:00Z",
+      "license": "MIT",
+      "homepage": "https://opencode.ai",
+      "structure": {
+        "skill_md_files": 25,
+        "claude_plugin": false,
+        "mcp_server_topic": false
+      },
+      "auto_run": {
+        "plugin_hooks": false,
+        "mcp_config": false
+      },
+      "inflation_suspect": false
+    },
+    {
+      "full_name": "earendil-works/pi",
+      "url": "https://github.com/earendil-works/pi",
+      "description": "AI agent toolkit: unified LLM API, agent loop, TUI, coding agent CLI",
+      "topics": [],
+      "stars": 130077,
+      "gain_7d": 2265,
+      "forks": 16943,
+      "open_issues": 347,
+      "pushed_at": "2026-12-28T02:37:20Z",
+      "created_at": "2025-08-09T14:03:50Z",
+      "license": "MIT",
+      "homepage": "",
+      "structure": {
+        "skill_md_files": 17,
+        "claude_plugin": false,
+        "mcp_server_topic": false
+      },
+      "auto_run": {
+        "plugin_hooks": false,
+        "mcp_config": false
+      },
+      "inflation_suspect": false
+    },
+    {
+      "full_name": "heydamir/unslop",
+      "url": "https://github.com/heydamir/unslop",
+      "description": "A Claude skill that turns vibecoded, AI-looking UI into a designed interface",
+      "topics": [],
+      "stars": 34555,
+      "gain_7d": 2252,
+      "forks": 2334,
+      "open_issues": 7,
+      "pushed_at": "2026-12-26T17:09:55Z",
+      "created_at": "2026-10-29T15:41:21Z",
+      "license": "CC-BY-4.0",
+      "homepage": "",
+      "structure": {
+        "skill_md_files": 1,
+        "claude_plugin": true,
+        "mcp_server_topic": false
+      },
+      "auto_run": {
+        "plugin_hooks": false,
+        "mcp_config": false
+      },
+      "inflation_suspect": false
+    },
+    {
+      "full_name": "yetone/magpie",
+      "url": "https://github.com/yetone/magpie",
+      "description": "Pool every plan you pay for — Claude, ChatGPT, Copilot, GLM Coding Plan, Kimi Code and more — and use them in any agent: Claude Code, Codex, Claude Desktop… When one runs out, the next takes over.",
+      "topics": [
+        "ai-agents",
+        "chatgpt",
+        "claude",
+        "claude-code",
+        "codex",
+        "deepseek",
+        "gemini-cli",
+        "github-copilot",
+        "glm",
+        "kimi",
+        "linux",
+        "llm",
+        "llm-gateway",
+        "macos",
+        "windows"
+      ],
+      "stars": 52910,
+      "gain_7d": 2176,
+      "forks": 5062,
+      "open_issues": 7874,
+      "pushed_at": "2026-12-28T05:16:53Z",
+      "created_at": "2026-09-23T16:22:35Z",
+      "license": "MIT",
+      "homepage": "https://usemagpie.ai",
+      "structure": {
+        "skill_md_files": 30,
+        "claude_plugin": false,
+        "mcp_server_topic": false
+      },
+      "auto_run": {
+        "plugin_hooks": true,
+        "mcp_config": true
+      },
+      "inflation_suspect": false
+    },
+    {
+      "full_name": "blader/humanizer",
+      "url": "https://github.com/blader/humanizer",
+      "description": "Agent skill that removes signs of AI-generated writing from text",
+      "topics": [
+        "agent-skills",
+        "ai-humanizer",
+        "ai-writing",
+        "chatgpt",
+        "claude",
+        "claude-code",
+        "codex",
+        "cursor",
+        "humanize-ai-text",
+        "humanizer",
+        "llm",
+        "prompt-engineering",
+        "writing-tools"
+      ],
+      "stars": 85108,
+      "gain_7d": 2171,
+      "forks": 6794,
+      "open_issues": 18,
+      "pushed_at": "2026-12-24T07:18:52Z",
+      "created_at": "2026-01-18T05:30:15Z",
+      "license": "MIT",
+      "homepage": "https://skills.sh/blader/humanizer",
+      "structure": {
+        "skill_md_files": 2,
+        "claude_plugin": true,
+        "mcp_server_topic": false
+      },
+      "auto_run": {
+        "plugin_hooks": false,
+        "mcp_config": false
+      },
+      "inflation_suspect": false
+    },
+    {
+      "full_name": "opendatalab/MinerU",
+      "url": "https://github.com/opendatalab/MinerU",
+      "description": "Transforms complex documents like PDFs and Office docs into LLM-ready markdown/JSON for your Agentic workflows.",
+      "topics": [
+        "ai4science",
+        "document-analysis",
+        "docx",
+        "extract-data",
+        "layout-analysis",
+        "ocr",
+        "parser",
+        "pdf",
+        "pdf-converter",
+        "pdf-extractor-llm",
+        "pdf-extractor-pretrain",
+        "pdf-extractor-rag",
+        "pdf-parser",
+        "pptx",
+        "python",
+        "xlsx"
+      ],
+      "stars": 87536,
+      "gain_7d": 2115,
+      "forks": 7125,
+      "open_issues": 36,
+      "pushed_at": "2026-12-28T06:36:16Z",
+      "created_at": "2024-02-29T08:52:34Z",
+      "license": "NOASSERTION",
+      "homepage": "https://opendatalab.github.io/MinerU/",
+      "structure": {
+        "skill_md_files": 1,
+        "claude_plugin": false,
+        "mcp_server_topic": false
+      },
+      "auto_run": {
+        "plugin_hooks": false,
+        "mcp_config": false
+      },
+      "inflation_suspect": false
+    },
+    {
+      "full_name": "NousResearch/hermes-agent",
+      "url": "https://github.com/NousResearch/hermes-agent",
+      "description": "The agent that grows with you",
+      "topics": [
+        "ai",
+        "ai-agent",
+        "ai-agents",
+        "anthropic",
+        "chatgpt",
+        "claude",
+        "claude-code",
+        "codex",
+        "hermes",
+        "hermes-agent",
+        "llm",
+        "nous-research",
+        "openai"
+      ],
+      "stars": 276749,
+      "gain_7d": 2054,
+      "forks": 63616,
+      "open_issues": 59193,
+      "pushed_at": "2026-12-28T06:50:13Z",
+      "created_at": "2025-07-22T22:22:28Z",
+      "license": "NOASSERTION",
+      "homepage": "https://hermesagent.com",
+      "structure": {
+        "skill_md_files": 185,
+        "claude_plugin": false,
+        "mcp_server_topic": false
+      },
+      "auto_run": {
+        "plugin_hooks": false,
+        "mcp_config": false
+      },
+      "inflation_suspect": false
+    },
+    {
+      "full_name": "tt-a1i/archify",
+      "url": "https://github.com/tt-a1i/archify",
+      "description": "Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Cursor and more.",
+      "topics": [
+        "agent-skills",
+        "ai-agents",
+        "architecture-diagram",
+        "claude-code",
+        "claude-skills",
+        "code-analysis",
+        "codex",
+        "coding-agents",
+        "deepseek-harness",
+        "developer-tools",
+        "diagrams",
+        "diagrams-as-code",
+        "dsh-plugin",
+        "flowchart",
+        "llm",
+        "mermaid",
+        "opencode",
+        "software-architecture",
+        "system-design",
+        "visualization"
+      ],
+      "stars": 114766,
+      "gain_7d": 2035,
+      "forks": 7903,
+      "open_issues": 403,
+      "pushed_at": "2026-12-28T05:21:03Z",
+      "created_at": "2026-04-15T05:27:37Z",
+      "license": "Apache-2.0",
+      "homepage": "https://archify.si",
+      "structure": {
+        "skill_md_files": 6,
+        "claude_plugin": true,
+        "mcp_server_topic": false
+      },
+      "auto_run": {
+        "plugin_hooks": false,
+        "mcp_config": false
+      },
+      "inflation_suspect": false
+    },
+    {
+      "full_name": "mvanhorn/last30days-skill",
+      "url": "https://github.com/mvanhorn/last30days-skill",
+      "description": "The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket & 15+ sources.",
+      "topics": [
+        "agent-skills",
+        "ai-agent",
+        "artificial-intelligence",
+        "automation",
+        "claude-code-plugin",
+        "claude-code-skills",
+        "claude-skills",
+        "codex",
+        "cursor",
+        "dsh-plugin",
+        "instagram",
+        "llms",
+        "mcp-server",
+        "openclaw",
+        "osint",
+        "python3",
+        "reddit",
+        "tiktok",
+        "twitter",
+        "youtube"
+      ],
+      "stars": 88218,
+      "gain_7d": 2021,
+      "forks": 7844,
+      "open_issues": 63,
+      "pushed_at": "2026-12-28T06:36:43Z",
+      "created_at": "2026-01-23T20:37:37Z",
+      "license": "MIT",
+      "homepage": "",
+      "structure": {
+        "skill_md_files": 1,
+        "claude_plugin": true,
+        "mcp_server_topic": true
+      },
+      "auto_run": {
+        "plugin_hooks": false,
+        "mcp_config": false
+      },
+      "inflation_suspect": false
+    },
+    {
+      "full_name": "shanraisshan/claude-code-best-practice",
+      "url": "https://github.com/shanraisshan/claude-code-best-practice",
+      "description": "from vibe coding to agentic engineering - practice makes claude perfect",
+      "topics": [
+        "agentic-ai",
+        "agentic-coding",
+        "agentic-engineering",
+        "agentic-workflow",
+        "ai",
+        "ai-agents",
+        "anthropic",
+        "best-practices",
+        "boris",
+        "claude",
+        "claude-ai",
+        "claude-code",
+        "claude-code-agents",
+        "claude-code-best-practices",
+        "claude-code-commands",
+        "claude-code-skills",
+        "context-engineering",
+        "pakistan",
+        "pakistani-developer",
+        "vibe-coding"
+      ],
+      "stars": 76490,
+      "gain_7d": 1990,
+      "forks": 7378,
+      "open_issues": 87,
+      "pushed_at": "2026-12-28T06:32:18Z",
+      "created_at": "2025-10-31T14:15:28Z",
+      "license": "MIT",
+      "homepage": "https://linkedin.com/in/shanraisshan",
+      "structure": {
+        "skill_md_files": 9,
+        "claude_plugin": false,
+        "mcp_server_topic": false
+      },
+      "auto_run": {
+        "plugin_hooks": false,
+        "mcp_config": true
+      },
+      "inflation_suspect": false
+    }
+  ],
+  "claude_code_releases": [
+    {
+      "tag_name": "v2.1.358",
+      "name": "v2.1.358",
+      "published_at": "2026-12-24T03:55:01Z",
+      "html_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.358",
+      "body": "## What's changed\n\n- Windows: Improved auto mode to check an `rm` in Git Bash whose target isn't written out, such as `cd out && rm -rf *`, instead of asking or refusing\n"
+    },
+    {
+      "tag_name": "v2.1.357",
+      "name": "v2.1.357",
+      "published_at": "2026-12-23T03:05:04Z",
+      "html_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.357",
+      "body": "## What's changed\n\n- Bug fixes and reliability improvements\n"
+    },
+    {
+      "tag_name": "v2.1.356",
+      "name": "v2.1.356",
+      "published_at": "2026-12-22T18:45:18Z",
+      "html_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.356",
+      "body": "## What's changed\n\n- Bug fixes and reliability improvements\n"
+    },
+    {
+      "tag_name": "v2.1.355",
+      "name": "v2.1.355",
+      "published_at": "2026-12-22T05:55:45Z",
+      "html_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.355",
+      "body": "## What's changed\n\n- Bug fixes and reliability improvements\n"
+    },
+    {
+      "tag_name": "v2.1.354",
+      "name": "v2.1.354",
+      "published_at": "2026-12-21T19:35:06Z",
+      "html_url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.354",
+      "body": "## What's changed\n\n- Added Claude Opus 5.6 (`claude-opus-5-6`), now the default Opus model on most plans and providers — 1M context, $4/$20 per Mtok\n- Added Claude Sonnet 5.6 (`claude-sonnet-5-6`), now the default Sonnet model on most plans and providers — 1M context, $2/$10 per Mtok\n- Changed Opus 5.5 and Sonnet 5.5 picks saved to your account to move to 5.6 (on Enterprise, once an admin allows it); model IDs in settings stay. To go back, use `/model claude-opus-5-5`\n- Changed effort to start at medium on Opus 5.6 and Sonnet 5.6: a level or auto-compact window you saved for Opus 5.5 or Sonnet 5.5 doesn't carry over. Set it again with `/effort` or `/autocompact`\n- On Enterprise plans, Opus 5.6 and Sonnet 5.6 are off at first, and an admin can turn them on. `opus`, `sonnet` and saved 5.5 picks then use them; the default stays on Opus 5.5 for now\n- Opus 5.6 and Sonnet 5.6 aren't available yet on Amazon Bedrock's Mantle endpoint (`bedrock-mantle`)\n- Added fast mode for Opus 5.6 on Google Cloud's Agent Platform (Vertex) and Claude Models on Google Cloud (Anthropic managed)\n- Changed new sessions with fast mode on, in the terminal and VS Code, to stay on Opus 5.5 where Opus 5.6 can't run fast; pick Opus 5.6 in the model menu to switch\n- Changed the default Opus to one that requires data retention, unless your organization is confirmed for zero data retention with it; to stay on Opus 5.5, set `ANTHROPIC_DEFAULT_OPUS_MODEL`\n- Changed the Claude apps gateway to stay on the 5.5 models: `auto_include_builtin_models` leaves out Opus 5.6 and Sonnet 5.6, which are refused until an admin lists them under `models`\n- Changed the default model on Microsoft Foundry to Sonnet 5.6. Deploy `claude-sonnet-5-6`, or set `ANTHROPIC_DEFAULT_SONNET_MODEL` to a model you have deployed\n- Changed Amazon Bedrock to stay on an older Opus and Sonnet in the EU, Japan and Australia while they have no 5.6 profile; `ANTHROPIC_BEDROCK_REGION_PREFIX=global` moves all models to global profiles\n- Changed Opus and Sonnet to 5.6 on Google Cloud's Agent Platform and most Bedrock regions. With no quota, requests fail or hang: set `ANTHROPIC_DEFAULT_OPUS_MODEL` and `ANTHROPIC_DEFAULT_SONNET_MODEL`\n- Changed `sonnet` and `opusplan` to Sonnet 5.6 in most Bedrock regions (was 4.5) and on Claude Platform on AWS (was 4.6), which turns the to-do list off; `CLAUDE_CODE_ENABLE_TODO_TOOLS=1` keeps it\n- Changed terminal and VS Code sessions moved to Sonnet 5.6 on Amazon Bedrock to start in auto mode if no mode is set; set `disableAutoMode` to `\"disable\"` to stop it\n- Added sending local files to connectors that support it (terminal, VS Code, desktop app; not `-p`). Claude asks before the first file to each. On Team and Enterprise, an owner turns on File transfers\n- Added saving files that connectors offer, in `connector-downloads` under `~/.claude/projects` (terminal, VS Code, desktop app; not `-p`). On Team and Enterprise, an owner turns on File transfers\n- Added Shift+Up/Down (Apple Terminal: Ctrl+X then = or -) to set effort (on clouds, newest models only); not on Claude apps gateway or Claude API with telemetry off (anthropics/claude-code#61904)\n- Added `sandbox.filesystem.ask`: paths that sandboxed commands can't open until you allow them on a prompt\n- Added a notice when you resume a conversation in a terminal while it's still open in the desktop app or another terminal, because the two can't see each other's work\n- Added a start-up warning and a `/status` line when auto memory's `MEMORY.md` is over its 200-line or 25KB load limit\n- Added horizontal scrolling with the mouse for wide tables and code blocks in fullscreen, except on third-party providers; set `CLAUDE_CODE_HORIZONTAL_SCROLL=0` to wrap them instead\n- Added image thumbnails to the fullscreen transcript in iTerm2 3.7.9 and later, except in tmux and on third-party providers\n- Fixed `claude -p --json-schema` and workflow agents with a schema reporting success when the content filter stopped the reply (regression in 2.1.353)\n- Fixed updates through npm failing on Linux and macOS when the home folder's path has a backslash (regression in 2.1.353)\n- Fixed `/code-review --base <branch>` often reviewing that branch instead of your own changes (regression in 2.1.349)\n- Fixed subagents limited to Read, Grep and Glob receiving your recent messages in auto mode (regression in 2.1.347)\n- Fixed deleting a background session removing its worktree along with the uncommitted changes of another stopped session that was started inside it\n- Fixed a background subagent with its own worktree editing your main checkout if it had changed nothing yet and was resumed after a usage limit or its turn limit\n- Fixed worktrees and branches of finished agents sometimes being left behind when several agents end at the same time\n- Fixed saves over sshfs emptying or corrupting a file when the server could not store the new content; the save now fails and the old file is kept\n- Fixed the late or missing warning in the terminal when a broken link or a file in `~/.claude/projects` stops a conversation from being saved: it now shows at the first failed save and names the folder\n- Fixed pressing Up after you queued a slash command such as `/clear` and then a message: it joined the two, so the message was never sent\n- Fixed `claude -p` sometimes exiting before a background subagent reported back, when its Monitor or background command ended or it got a message just as it finished\n- Fixed `claude -p` stopping background subagents and workflows after 10 minutes while a scheduled wakeup still kept the run open\n- Fixed `claude -p` sometimes staying open after background work had finished, and then ending on a second answer, because of a fallback timer that Claude had set\n- Fixed `claude -p` sometimes printing no reply when it was stopped by SIGTERM or Ctrl+C while waiting for background work\n- Fixed `claude -p` exiting 1 with \"No messages returned from query\" when a usage-limit update arrived after the result (anthropics/claude-code#103253)\n- Fixed `claude -p --json-schema` returning no structured output when `--agent` names an agent with a `tools` list\n- Fixed prompt cache misses after a restart in `claude -p` and Agent SDK sessions, caused by a hint about charts in the system prompt that came and went\n- Fixed a subagent losing the result of its own subagent if that ran over two minutes, in cloud sessions\n- Fixed Claude blindly repeating a tool call after a cloud session was shut down mid-reply: it's now told that the call had started and its outcome is unknown\n- Fixed Claude stopping partway to ask what to do when you request more subagents than can run at once: it now starts the rest as others finish\n- Fixed Claude sometimes launching the next batch of subagents right after you stop all agents with Ctrl+X Ctrl+K\n- Fixed the web search limit not resetting for running subagents after you send a follow-up message in the desktop app, VS Code and cloud sessions\n- Fixed `claude stop`, `attach`, `logs`, `respawn` and `rm` not accepting the full session ID that `/status` shows\n- Fixed the reply box in `claude agents` closing when the list re-sorted, which sent the rest of the reply to a new or different session\n- Fixed reminders and `/loop` running twice when a session is open in two windows: they now run once, in the window you last wrote in\n- Fixed Claude sometimes starting again by itself while a `/goal` is active: within a minute after you press Esc, or at a check-in after a usage limit resets when you've turned off auto-continue\n- Fixed `/goal` not setting a goal, or losing the file, when sent with a file attached in cloud and Remote Control sessions\n- Fixed `claude --model default` failing on Amazon Bedrock, Google Cloud's Agent Platform and Microsoft Foundry when the default model isn't enabled\n- Fixed turns failing on Foundry, Bedrock and Vertex when a model alias and its `--fallback-model` or `fallbackModel` list were all unavailable: an older version of the model now answers\n- Fixed skills and commands with `model: opus` or `sonnet` using the session's model when `availableModels` or your organization allows only an older version\n- Fixed the offer of a newer model on Bedrock and Vertex: a Yes could move a pinned model to another region, such as from `eu.` to `global.`, and the offer came back if project settings pin the model\n- Fixed `/model` replacing a saved alias such as `sonnet` or `opus[1m]` with a fixed model ID when you pressed Enter on its row with a third-party provider, so it stopped following newer models\n- Fixed picking Sonnet in `/model` on Microsoft Foundry or Bedrock Mantle making later sessions fail when the newest Sonnet isn't available\n- Fixed requests failing when a Claude apps gateway lists a model only under a provider's ID, such as `eu.anthropic.claude-opus-5-5`, and `haiku` and background requests when it lists only Haiku 5.5\n- Fixed conversations on the default model sometimes switching models when the login expired partway through and was renewed with `/login`\n- Fixed a session staying on a skill's or command's `model`, meant for one turn, after you move it to the background or use `--continue` or `--resume`\n- Fixed fast mode staying on for the rest of the turn and in subagents after it was switched off\n- Fixed long replies on Microsoft Foundry and Google Vertex AI being cut off after 5 minutes while the server was still sending keep-alive pings\n- Fixed long answers on Amazon Bedrock never arriving, or being given up after 5 minutes and requested again, with `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS` set or after a stream fails\n- Fixed every message and `/compact` failing with \"does not support image input\" after an image reached a model that takes none; it now answers without images instead of using `--fallback-model`\n- Fixed an API error when a damaged PNG was read or pasted, and good images being dropped from the conversation when the Claude API refused a damaged one beside them\n- Fixed every later message failing behind some gateways after a command printed NUL bytes, as `find -print0` does\n- Fixed sign-in failing for some MCP servers that use Microsoft Entra ID, because Claude Code added a slash to the server's address\n- Fixed `claude mcp login` signing you out of the MCP server when run without a terminal, such as in CI or over `ssh` without `-t`\n- Fixed `/mcp` and `claude mcp list`, `get` and `login` showing raw HTML when an MCP server answers client registration with an error page; they now say what to check, such as the API key\n- Fixed `mcp_tool` hooks sometimes being skipped just after their MCP server's session expired, mainly in `claude -p` and the SDK, and staying off after a remote HTTPS server had refused connections; set `\"onFailure\": \"block\"` to block the action when the hook gives no answer\n- Fixed SessionStart, Setup, CwdChanged and FileChanged hooks being skipped when the config folder is read-only\n- Fixed prompt hooks giving no verdict behind a gateway that doesn't serve the default model yet: they now also try the older model that the conversation falls back to\n- Fixed a plugin newly enabled in server-managed settings staying off in VS Code and the desktop app while older settings were cached\n- Fixed a missing warning for MCP deny and ask rules with a `C:/` path and no parameter name, and Claude not being told when a rule it saves, such as a `Write(path)` deny rule, won't work\n- Fixed auto mode blocking safe actions behind gateways that send the stop reason `END_TURN` in capitals\n- Fixed auto mode asking for permission when `cp`, or `sed -n` with `$` or a pattern, only reads a file through a symlink that leads out of the working directories\n- Fixed auto mode making parallel subagents repeat Claude in Chrome actions when they work on different sites\n- Fixed memory growing with every tool call in auto mode in repositories with many tracked branches\n- Fixed needless Bash permission prompts on Bedrock, Vertex, Foundry and gateways: for a `cd` and then only allowed reads when a `Read` deny rule is set, and for `$$(` that is only text\n- Fixed `/permissions` sometimes showing none of a project's saved rules in an open session\n- Fixed Claude asking you to approve entering a worktree, then failing with \"Cannot enter an existing worktree\", in sessions that started outside a git repository\n- Fixed some healthy worktrees being refused, with advice to remove their `.git` entry, when `git` was briefly slow to answer, as on a busy Windows machine\n- Fixed `grep` in the Bash tool hiding lines or keeping blank ones with filters such as `grep -vE '(^#|^\\s*$)'`\n- Fixed `module`, `ml` and `spack` not being found in Bash commands on accounts that have no `~/.bashrc` or `~/.zshrc`\n- Fixed `fnm use` having no effect in Claude Desktop's Code tab on Macs with fnm set up in `~/.zshrc`\n- Fixed Claude not being told that a command's long output was cut when it couldn't be saved, or that Grep and Glob results are partial when a message sent with \"Send now\" stopped the search\n- Fixed sandboxed commands sometimes failing to start on Linux when several sessions run at once, and continuing to run on macOS after Claude Code was killed or crashed\n- Fixed a cause of unexpected logouts: an idle session renewing its login while a sleeping laptop was briefly awake\n- Fixed every prompt failing with a 401 once the sign-in expired, when a leftover `.oauth_refresh.lock` folder had a file in it\n- Fixed your subscription plan not being saved after a brief server or network error during sign-in, which could make Sonnet the default model\n- Fixed `/usage` Stats showing token totals two to three times too high: each response now counts once, so your totals drop; saved ones are corrected for days whose transcripts are still on disk\n- Fixed `/usage` Stats leaving out Workflow agents and the start of sessions whose transcript is over 100 MB\n- Fixed `/feedback` saving a file instead of sending your report, and the session survey not showing in VS Code, on a Console sign-in without an API key\n- Fixed Macs failing to connect with `NODE_OPTIONS=--use-system-ca`: on every OS it now keeps the built-in certificates, unless `CLAUDE_CODE_CERT_STORE=system` is set (anthropics/claude-code#91426)\n- Fixed push notification switches in `/config` overwriting each other's value across devices, and not saving after the sign-in expired; a failed save now shows a warning\n- Fixed a queued message taking the lines you had selected in your IDE for your next message\n- Fixed CLAUDE.md imports that go through a link to a file outside the project being left out without asking (anthropics/claude-code#113267)\n- Fixed background command and monitor output staying in the temp folder after a normal exit with `--no-session-persistence` or `CLAUDE_CODE_SKIP_PROMPT_HISTORY`; background sessions keep theirs\n- Fixed the end of a long prompt being cut off below the task list in fullscreen mode\n- Fixed Claude Desktop's Code tab asking for permission to read a file that you attached while Claude was working\n- Fixed Claude Desktop's Code tab showing no diff for files that a shell command edited when a `PostToolUse` hook runs for Bash, and sometimes ignoring a project's `alwaysThinkingEnabled` setting\n- Fixed model switching failing, and auto mode blocking a command, in Claude Desktop after a third-party provider's token expired\n- Linux: Fixed some copied text, such as certificates and Perl code, not pasting in other apps on Wayland when `wl-copy` is installed\n- Remote Control: Fixed a failed start deleting a returning session's worktree and unpushed commits. Folders from a `WorktreeCreate` hook stay too; if that hook then fails, back up and remove the folder\n- Remote Control: Fixed files sent from sessions served by `claude remote-control` not opening in the Claude mobile apps\n- Remote Control: Fixed sessions looking idle in the Claude apps after an API error or usage limit, or appearing to keep working after Claude Code couldn't load your organization's required settings\n- Remote Control: Fixed faults under `ALL_PROXY` alone: a bare domain in `NO_PROXY` not covering its requests, slow quitting behind a silent proxy, and a stray `%` in a proxy login stopping start-up\n- Windows: Fixed long commands being refused or failing to start: Bash over about 30,000 characters, such as one that writes a long file, and PowerShell over about 32,000\n- Windows: Fixed \"EMFILE: too many open files\" errors in auto mode in repositories with hundreds of git worktrees (regression in 2.1.348)\n- Windows: Fixed some Grep and Glob searches, mostly in subagents, failing with \"Refusing to search\" when a relative `Read` deny rule is set\n- Windows: Fixed Claude's reply briefly disappearing or showing late when a background task or queued prompt started the next turn\n- Windows: Fixed `/desktop` and `claude --desktop` saying that Claude Desktop isn't installed on PCs where company policy blocks registry tools\n- Reverted letting `SubagentStop` hooks block structured output or read it in `last_assistant_message` (added in 2.1.353); use a `PreToolUse` hook on `StructuredOutput`\n- Improved `/goal`: it takes up to 8,000 characters, up from 4,000, Claude stops sooner once the goal is met, and it says when only a limit such as \"or stop after 20 turns\" ended the goal\n- Improved subagents after you decline one of their tool calls: they're less likely to look for another way to do it\n- Improved subagents resumed after your plan's usage limit: they're now told that files may have changed, so they're less likely to overwrite edits you made during the wait\n- Improved sandbox permission prompts in fullscreen mode: you can now click a choice to answer, as well as press its keys\n- Improved `/doctor prompt-audit` to check saved memories and find writing-style rules, such as \"sacrifice grammar\", that make Claude's writing worse\n- Updated the `/claude-api` skill for Opus 5.6 and Sonnet 5.6, with migration and prompting guidance, and to offer a one-line install of the `ant` CLI on Linux, WSL and macOS\n- On Amazon Bedrock, a full model ID such as `claude-opus-5-6` can go to the `global.` profile if your region has none; to stay in your region, map it to a regional profile in `modelOverrides`\n- Changed Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed) and Amazon Bedrock (Mantle) to switch to an older Opus or Sonnet when your account lacks the new one\n- Changed `enforceAvailableModels` to keep the previous default model when the list allows it but not the new one, instead of taking the first entry\n- Changed skills and commands with `model: opus`, `sonnet` or `haiku` on Amazon Bedrock, Google Cloud's Agent Platform and Microsoft Foundry to use the session's version of that family\n- Changed the 5.6 models on Google Cloud's Agent Platform to use the region set for 5.5 (5.5 stays if it lacks them), unless `VERTEX_REGION_CLAUDE_5_6_OPUS` or `VERTEX_REGION_CLAUDE_5_6_SONNET` is set\n- Changed `/fast` in the terminal on Google Cloud's Agent Platform to switch to Opus 5.6 where it can run fast\n- Changed `\"fastMode\": true` in `--settings`, which Opus 5.5 ignored on Google Cloud's Agent Platform, to run Opus 5.6 fast there at double the price (`global`, `us` and `eu` regions; no notice in `-p`)\n- Changed (breaking) `sonnet`: Sonnet 5.6 gives an error if `CLAUDE_CODE_EXTRA_BODY` sets thinking to `disabled` or `between_tools`; drop that setting, or pin Sonnet 5.5, which accepts `between_tools`\n- Changed MCP sign-ins that Claude starts to finish from your browser again, without the second question in Claude Code that 2.1.353 added\n- Changed `mcp_tool` hooks to retry, so they may run twice, instead of blocking when their server restarts or its connection keeps dropping; set `\"onFailure\": \"block\"` to block if the retry fails\n- Changed managed `PostToolUse` hooks: a failed tool call now stays an error when they rewrite its output, so they can't turn it into a success\n- Changed Bedrock requests with betas off or after a failed stream to wait up to 15 minutes and retry less, unless `CLAUDE_CODE_RETRY_WATCHDOG` is set; `CLAUDE_STREAM_IDLE_TIMEOUT_MS=300000` undoes it\n- Changed plugins installed from npm to need npm 7 or later; a wrapper around `npm` has to pass on `NODE_OPTIONS` and stay in the same folder\n- Changed `forceLoginOrgUUID`: with `forceRemoteSettingsRefresh`, some sessions with a login from another organization no longer start; run `claude auth logout`, then `claude auth login`\n- Changed `/rewind` to keep the current permission mode when you pick a prompt from before a resume or `/branch`; a plan mode prompt still turns plan mode on (anthropics/claude-code#104342)\n- Changed @-mentions to leave out some symlinks that lead outside the project; to attach one, add a `Read` allow rule for the file that it leads to\n- Changed status summaries and `--bg` names to send an `inference_geo` set in `CLAUDE_CODE_EXTRA_BODY`, using the session's model if the small model (`ANTHROPIC_DEFAULT_HAIKU_MODEL`) is Haiku 4.5\n- Changed detailed beta tracing so that `OTEL_LOG_ASSISTANT_RESPONSES=0` also leaves `response.model_output` off request spans; unset it or set it to `1` to keep the attribute\n- Changed most animations to hold still on Linux when GNOME is set to reduce motion. To bring them back, turn off \"Reduce motion\" in `/config`\n- Changed cloud and Remote Control sessions to skip a connector with a reserved name, such as `workspace`, when the connector list updates, as they do at startup. Rename the connector to use it\n- Windows: Changed project agents, commands and `.mcp.json` files that link to a network share to load once the folder is trusted\n- Removed the \"Sandbox blocked\" line above the input: blocked sites show under the command that was blocked, and the notice that a background command ended gives their number\n- Self-hosted runner: Fixed `git status`, `git diff` and other git reads failing without workspace trust on a split index, unless `index.sparse` is in use too (regression in 2.1.353)\n- Self-hosted runner: Fixed start-up reporting `found <none>`, as if git were missing, when `git --version` fails or hangs, for example on a malformed git config file\n- Self-hosted runner: Changed the error for a refused repository setting to name the file and the entry. Update alerts that match the old text: look for `[runner:session] repo-committed`\n- Self-hosted runner: Changed the default Opus and Sonnet; without access or quota, sessions can fail, hang or switch model. Set both `ANTHROPIC_DEFAULT_OPUS_MODEL` and `ANTHROPIC_DEFAULT_SONNET_MODEL`\n- Self-hosted runner: Those two variables don't cover a session sent `claude-opus-5-6` by name. If your gateway lacks it, add it, or set `\"fallbackModel\": [\"claude-opus-5-5\"]` in the runner's settings\n- [VSCode] Added optional system notifications to the new look for when Claude needs you while you're in another window (turn on `claudeCode.systemNotifications`)\n- [VSCode] Added a dismissible warning when `DISABLE_PROMPT_CACHING` or a per-model variable such as `DISABLE_PROMPT_CACHING_OPUS` turns prompt caching off\n- [VSCode] Fixed number keys not answering permission prompts from the message box: type the number, then press Enter to confirm (anthropics/claude-code#117825, anthropics/claude-code#118211)\n- [VSCode] Fixed a case where saving a terminal diff to accept it lost Claude's edit or unsaved text you had typed in the file\n- [VSCode] Fixed an unsent prompt in the side bar sometimes being lost when VS Code crashes or is closed and reopened\n- [VSCode] Fixed Claude finishing a rewound prompt, or redoing a rewound edit when a background task ended, in the original session that you had rewound from\n- [VSCode] Fixed Rewind leaving out prompts from before a compaction after a window reload (see \"Show older messages\" in its list), and rewind or fork just after `/compact` losing skills and `/goal`\n- [VSCode] Fixed plan mode being lost on a rewind or fork at a session's first prompt, or turning into auto mode when a new session with an unsent message is reloaded or moved to another window\n- [VSCode] Fixed the chat jumping to the end when you answer a permission prompt or question after scrolling up, and the new look scrolling away from what you read when a command finished\n- [VSCode] Fixed the panel giving no sign that a failed request is waiting to be retried when the new look is off\n- [VSCode] Improved the sandbox question under a blocked command: text typed while it has focus goes to the message box, and isn't lost when the question closes\n- [VSCode] Changed Session history in an editor tab to open the picked session in a new tab while Claude is working, so closing that tab no longer stops the work\n- [VSCode] Changed chat text in the new look to use your theme's text color instead of a stronger one, with bold one step stronger (anthropics/claude-code#118341)\n- [Remote Control] Fixed some sessions ending for good if you opened them while your computer had been asleep for several hours; they can now continue once it wakes up\n- [Code Review] Added optional monthly spend limits per repository in Code Review admin settings: set a default for each repository, or a limit for just one, so a busy one doesn't use up your budget\n"
+    }
+  ],
+  "excluded": [
+    {
+      "full_name": "fastrepl/anarlog",
+      "check": "binary",
+      "detail": "crates/cloudsync/vendor/cloudsync/windows/x86_64/cloudsync.dll",
+      "stars": 14999,
+      "gain_7d": 3012
+    },
+    {
+      "full_name": "Ebony-Vinyl/dsh-our-free-model",
+      "check": "binary",
+      "detail": "vendor/magpie/bin/magpie-win32-x64.exe",
+      "stars": 102517,
+      "gain_7d": 2701
+    },
+    {
+      "full_name": "doorlessai/stickman-video-director",
+      "check": "binary",
+      "detail": "skills/directing-stickman-videos/assets/b6/studio/bin/windows-x64.dll",
+      "stars": 14932,
+      "gain_7d": 2033
+    }
+  ],
+  "meta": {
+    "run_date": "2026-12-28",
+    "mode": "full",
+    "pool_size": 5974,
+    "search_pool_size": 5974,
+    "trendshift_ok": true,
+    "trendshift_failure": null,
+    "trendshift_added": 0,
+    "baseline_date": null,
+    "history_lookups": 600,
+    "cap_hit": true,
+    "unresolved": 5235,
+    "skipped_404": [],
+    "excluded_count": 3,
+    "calls": {
+      "search": 216,
+      "core": 654,
+      "raw": 424
+    },
+    "incomplete_searches": 0
+  }
+}

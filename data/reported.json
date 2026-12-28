@@ -1,1 +1,34 @@
-{}
+{
+  "Graphify-Labs/graphify": {
+    "week": "2026-W52",
+    "section": "tools"
+  },
+  "alibaba/open-code-review": {
+    "week": "2026-W52",
+    "section": "tools"
+  },
+  "pingdotgg/t3code": {
+    "week": "2026-W52",
+    "section": "tools"
+  },
+  "stablyai/orca": {
+    "week": "2026-W52",
+    "section": "tools"
+  },
+  "kalil0321/reverse-api-engineer": {
+    "week": "2026-W52",
+    "section": "tools"
+  },
+  "anomalyco/opencode": {
+    "week": "2026-W52",
+    "section": "appendix"
+  },
+  "NousResearch/hermes-agent": {
+    "week": "2026-W52",
+    "section": "appendix"
+  },
+  "NVIDIA/NOCA": {
+    "week": "2026-W52",
+    "section": "appendix"
+  }
+}

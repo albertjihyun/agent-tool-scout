@@ -1,0 +1,26 @@
+[
+  {
+    "week": "2026-W52",
+    "full_name": "fastrepl/anarlog",
+    "check": "binary",
+    "detail": "crates/cloudsync/vendor/cloudsync/windows/x86_64/cloudsync.dll",
+    "stars": 14999,
+    "gain_7d": 3012
+  },
+  {
+    "week": "2026-W52",
+    "full_name": "Ebony-Vinyl/dsh-our-free-model",
+    "check": "binary",
+    "detail": "vendor/magpie/bin/magpie-win32-x64.exe",
+    "stars": 102517,
+    "gain_7d": 2701
+  },
+  {
+    "week": "2026-W52",
+    "full_name": "doorlessai/stickman-video-director",
+    "check": "binary",
+    "detail": "skills/directing-stickman-videos/assets/b6/studio/bin/windows-x64.dll",
+    "stars": 14932,
+    "gain_7d": 2033
+  }
+]
